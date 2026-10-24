@@ -6,6 +6,9 @@ namespace MinishootRandomizer;
 
 public class CoreLogicParser : ILogicParser
 {
+    private const int NoWalletThreshold = 10;
+    private const int OneWalletThreshold = 50;
+
     private readonly IItemRepository _itemRepository;
     private readonly IRegionRepository _regionRepository;
 
@@ -252,6 +255,46 @@ public class CoreLogicParser : ILogicParser
                 CanBuyFromScarabCollector(p, 6),
                 new List<string>() {Item.Scarab}
             )},
+            { "can_buy_from_blacksmith", p => new LogicParsingResult(
+                CanBuyFrom(p, p.Arg),
+                new List<string>()
+                {
+                    Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
+                    Item.Blastshot, Item.Flameshot, Item.Surf, Item.ProgressiveWallet
+                }
+            )},
+            { "can_buy_from_bush_merchant", p => new LogicParsingResult(
+                CanBuyFrom(p, p.Arg),
+                new List<string>()
+                {
+                    Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
+                    Item.Blastshot, Item.Flameshot, Item.Surf, Item.ProgressiveWallet
+                }
+            )},
+            { "can_buy_from_frogger_merchant", p => new LogicParsingResult(
+                CanBuyFrom(p, p.Arg),
+                new List<string>()
+                {
+                    Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
+                    Item.Blastshot, Item.Flameshot, Item.Surf, Item.ProgressiveWallet
+                }
+            )},
+            { "can_buy_from_jar_merchant", p => new LogicParsingResult(
+                CanBuyFrom(p, p.Arg),
+                new List<string>()
+                {
+                    Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
+                    Item.Blastshot, Item.Flameshot, Item.Surf, Item.ProgressiveWallet
+                }
+            )},
+            { "can_buy_from_town_merchant", p => new LogicParsingResult(
+                CanBuyFrom(p, p.Arg),
+                new List<string>()
+                {
+                    Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
+                    Item.Blastshot, Item.Flameshot, Item.Surf, Item.ProgressiveWallet
+                }
+            )},
             { "can_free_scarab_collector", p => new LogicParsingResult(
                 p.State.HasItem(scarabCollector),
                 new List<string>() {Item.ScarabCollector}
@@ -372,9 +415,35 @@ public class CoreLogicParser : ILogicParser
         throw new UnknownRuleException($"Unknown rule: {rule}");
     }
 
+    private bool CanBuyFrom(LogicParsingParameters parameters, int originalPrice)
+    {
+        ShopModeSetting shopMode = parameters.State.GetSetting<ShopModeSetting>();
+
+        switch (shopMode?.Value ?? ShopMode.Legacy)
+        {
+            case ShopMode.Bounties:
+                throw new NotImplementedException("CanBuyFrom logic for Bounties shop mode is not implemented yet.");
+
+            case ShopMode.Wallet:
+                ShopCostModifier modifierSetting = parameters.State.GetSetting<ShopCostModifier>();
+                int modifier = modifierSetting?.Value ?? 100;
+                double price = originalPrice * (modifier / 100.0);
+
+                if (price <= NoWalletThreshold)
+                {
+                    return true;
+                }
+
+                int walletsRequired = price <= OneWalletThreshold ? 1 : 2;
+                return parameters.State.HasItem(_itemRepository.Get(Item.ProgressiveWallet), walletsRequired);
+
+            default: // ShopMode.Legacy
+                return CanObtainSuperCrystals(parameters);
+        }
+    }
+
     private bool CanObtainSuperCrystals(LogicParsingParameters parameters)
     {
-        // @TODO: Temporarly set to being able to clear Dungeon 5, as the logic for this is not yet implemented.
         return
             CanUseSpringboards(parameters) &&
             CanFight(parameters, 5) &&

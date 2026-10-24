@@ -19,6 +19,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
         { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(true) },
         { typeof(ShuffleBossKeys), new ShuffleBossKeys(true) },
         { typeof(TrapItemsAppearance), new TrapItemsAppearance(TrapItemsAppearanceValue.MajorItems) },
+        { typeof(ShopModeSetting), new ShopModeSetting(ShopMode.Wallet) },
         { typeof(ShopCostModifier), new ShopCostModifier(50) },
         { typeof(ScarabItemsCost), new ScarabItemsCost(2) },
         { typeof(SpiritTowerRequirement), new SpiritTowerRequirement(5) },

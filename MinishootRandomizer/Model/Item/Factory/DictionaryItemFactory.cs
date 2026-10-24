@@ -242,6 +242,10 @@ public class DictionaryItemFactory : IItemFactory
         {
             return new GoldenCrystalHeartItem(identifier, category);
         }
+        else if (identifier == Item.ProgressiveWallet)
+        {
+            return new ProgressiveWalletItem(identifier, category);
+        }
         else
         {
             _logger.LogError($"Invalid item identifier: {identifier}");

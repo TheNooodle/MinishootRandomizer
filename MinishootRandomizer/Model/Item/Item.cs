@@ -68,6 +68,7 @@ abstract public class Item
     public const string ProgressivePowerOfProtection = "Progressive Power of protection";
     public const string ProgressivePowerOfSpirits = "Progressive Power of spirits";
     public const string ProgressivePowerOfTime = "Progressive Power of time";
+    public const string ProgressiveWallet = "Progressive Wallet";
     public const string RestorationEnhancer = "Restoration Enhancer";
     public const string Scarab = "Scarab";
     public const string ScarabCollector = "Scarab Collector";

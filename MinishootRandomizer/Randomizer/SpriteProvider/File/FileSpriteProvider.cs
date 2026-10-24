@@ -49,6 +49,7 @@ public class FileSpriteProvider : ISpriteProvider
         { "SpiritMarker", new SpriteFileData("spirit_marker.png", 148, 172)},
         { "SpiritMarkerSimple", new SpriteFileData("spirit_marker_simple.png", 148, 172)},
         { "SuperCrystal", new SpriteFileData("super_crystal.png", 92, 92, 1f, -20f) },
+        { "SuperCrystalPlus", new SpriteFileData("super_crystal_plus.png", 124, 124) },
         { "Tick", new SpriteFileData("tick.png", 84, 76) },
         { "TorchLit", new SpriteFileData("torch_lit.png", 100, 100) },
     };

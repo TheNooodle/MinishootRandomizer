@@ -183,6 +183,7 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
             { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(GetBooleanSettingValue("shuffle_small_keys")) },
             { typeof(ShuffleBossKeys), new ShuffleBossKeys(GetBooleanSettingValue("shuffle_boss_keys")) },
             { typeof(TrapItemsAppearance), new TrapItemsAppearance(GetEnumSettingValue("trap_items_appearance", TrapItemsAppearanceValue.Anything)) },
+            { typeof(ShopModeSetting), new ShopModeSetting(GetEnumSettingValue("shop_mode", ShopMode.Legacy)) },
             { typeof(ShowArchipelagoItemCategory), new ShowArchipelagoItemCategory(GetBooleanSettingValue("show_archipelago_item_category")) },
             { typeof(ShopCostModifier), new ShopCostModifier(GetNumericSettingValue("shop_cost_modifier", 100)) },
             { typeof(ScarabItemsCost), new ScarabItemsCost(GetNumericSettingValue("scarab_items_cost", 3)) },
