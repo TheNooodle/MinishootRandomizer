@@ -5,6 +5,7 @@ namespace MinishootRandomizer;
 public class ObjectiveMarker : AbstractMarker
 {
     private Location _location;
+    private Event _event;
     private Goals _goal;
 
     protected bool _isChecked = false;
@@ -16,10 +17,35 @@ public class ObjectiveMarker : AbstractMarker
         _goal = goal;
     }
 
-    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, ILogicStateProvider logicStateProvider)
+    public ObjectiveMarker(Event targetEvent, Goals goal)
+    {
+        _event = targetEvent;
+        _goal = goal;
+    }
+
+    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         CompletionGoals completionGoals = engine.GetSetting<CompletionGoals>();
-        if (engine.IsGoalCompleted(_goal) || (completionGoals.Goal != Goals.Dungeon5AndSnow && completionGoals.Goal != _goal))
+        bool goalCompleted = engine.IsGoalCompleted(_goal);
+        if (completionGoals.Goal != Goals.Dungeon5AndSnow && completionGoals.Goal != _goal)
+        {
+            return;
+        }
+
+        if (_event != null)
+        {
+            _isChecked = goalCompleted;
+            if (goalCompleted)
+            {
+                return;
+            }
+
+            LogicState eventLogicState = logicStateProvider.GetLogicState();
+            _logicAccessibility = eventLogicChecker.CheckEventLogic(eventLogicState, _event);
+            return;
+        }
+
+        if (goalCompleted)
         {
             return;
         }

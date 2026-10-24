@@ -82,7 +82,6 @@ namespace MinishootRandomizer
                 "Dungeon Small Key" => LocationPool.DungeonSmallKey,
                 "Dungeon Big Key" => LocationPool.DungeonBigKey,
                 "Dungeon Reward" => LocationPool.DungeonReward,
-                "Goal" => LocationPool.Goal,
                 _ => throw new InvalidLocationException($"Invalid location pool: {pool}")
             };
         }

@@ -316,7 +316,6 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
             LocationPool.DungeonSmallKey,
             LocationPool.DungeonBigKey,
             LocationPool.DungeonReward,
-            LocationPool.Goal
         };
 
         if (GetSetting<ShuffleNpcs>().Enabled)

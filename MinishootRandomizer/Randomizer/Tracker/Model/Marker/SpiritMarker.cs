@@ -19,7 +19,7 @@ public class SpiritMarker : AbstractMarker
         _spiritIdentifier = spiritIdentifier;
     }
 
-    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, ILogicStateProvider logicStateProvider)
+    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         ShuffleSpirits shuffleSpirits = engine.GetSetting<ShuffleSpirits>();
         if (shuffleSpirits.Enabled)

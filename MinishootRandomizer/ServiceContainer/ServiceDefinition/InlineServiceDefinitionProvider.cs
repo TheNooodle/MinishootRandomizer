@@ -145,7 +145,8 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         
         AddSingleton<IItemRepository>(sp => new CsvItemRepository(
             sp.Get<IItemFactory>(),
-            "MinishootRandomizer.Resources.items.csv"
+            "MinishootRandomizer.Resources.items.csv",
+            sp.Get<ILogger>()
         ));
         
         AddSingleton<IZoneRepository>(sp => new CsvZoneRepository(
@@ -163,6 +164,13 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             "MinishootRandomizer.Resources.transitions.csv",
             sp.Get<ILogger>()
         ));
+        
+        AddSingleton<CsvEventRepository>(sp => new CsvEventRepository(
+            "MinishootRandomizer.Resources.events.csv",
+            sp.Get<ILogger>()
+        ));
+        
+        AddSingleton<IEventRepository>(sp => sp.Get<CsvEventRepository>());
     }
     
     private void ConfigureCloning()
@@ -409,6 +417,12 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         });
         
         AddSingleton<ILocationLogicChecker>(sp => sp.Get<CachedLocationLogicChecker>());
+        
+        AddSingleton<IEventLogicChecker>(sp => new CoreEventLogicChecker(
+            sp.Get<ILogicParser>(),
+            sp.Get<IRegionLogicChecker>(),
+            sp.Get<IRegionRepository>()
+        ));
     }
     
     private void ConfigureMessageHandlers()
@@ -489,6 +503,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         AddSingleton<IMarkerFactory>(sp => new CoreMarkerFactory(
             sp.Get<IObjectFinder>(),
             sp.Get<ILocationRepository>(),
+            sp.Get<IEventRepository>(),
             sp.Get<ILogger>()
         ));
 

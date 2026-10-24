@@ -417,8 +417,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     coordinates: new List<Tuple<float, float>> {
                         new Tuple<float, float>(0.25f, 6.70f),
                     },
-                    objectiveMarkerData: new ObjectiveMarkerData(
-                        "Dungeon 5 - Beat the boss", Goals.Dungeon5
+                    objectiveMarkerData: ObjectiveMarkerData.ForEvent(
+                        "Dungeon 5 boss beaten", Goals.Dungeon5
                     )
                 ),
                 new MarkerData(new List<string> {
@@ -733,8 +733,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     coordinates: new List<Tuple<float, float>> {
                         new Tuple<float, float>(1.27f, -7.28f),
                     },
-                    objectiveMarkerData: new ObjectiveMarkerData(
-                        "Snow - Beat the Unchosen", Goals.Snow
+                    objectiveMarkerData: ObjectiveMarkerData.ForEvent(
+                        "Unchosen beaten at Snow", Goals.Snow
                     )
                 ),
                 new MarkerData(

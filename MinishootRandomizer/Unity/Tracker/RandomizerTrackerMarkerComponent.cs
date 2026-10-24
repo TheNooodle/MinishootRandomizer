@@ -14,6 +14,7 @@ public class RandomizerTrackerMarkerComponent : MonoBehaviour
 
     private IRandomizerEngine _randomizerEngine;
     private ILocationLogicChecker _logicChecker;
+    private IEventLogicChecker _eventLogicChecker;
     private ILogicStateProvider _logicStateProvider;
     private ISpriteProvider _spriteProvider;
 
@@ -31,6 +32,7 @@ public class RandomizerTrackerMarkerComponent : MonoBehaviour
     {
         _randomizerEngine = Plugin.ServiceContainer.Get<IRandomizerEngine>();
         _logicChecker = Plugin.ServiceContainer.Get<ILocationLogicChecker>();
+        _eventLogicChecker = Plugin.ServiceContainer.Get<IEventLogicChecker>();
         _logicStateProvider = Plugin.ServiceContainer.Get<ILogicStateProvider>();
         _spriteProvider = Plugin.ServiceContainer.Get<ISpriteProvider>();
 
@@ -119,7 +121,7 @@ public class RandomizerTrackerMarkerComponent : MonoBehaviour
         // We compute the visibility of each underlying marker, and we show the first one that must be shown.
         foreach (AbstractMarker marker in _markers)
         {
-            marker.ComputeVisibility(_randomizerEngine, _logicChecker, _logicStateProvider);
+            marker.ComputeVisibility(_randomizerEngine, _logicChecker, _eventLogicChecker, _logicStateProvider);
             if (marker.MustShow())
             {
                 ChangeMarker(marker);

@@ -92,7 +92,6 @@ Dungeon 3 - South corridor,Boss Key (Dungeon 3),Dungeon Big Key,Dungeon 3 - East
 Dungeon 3 - South of torches,Small Key (Dungeon 3),Dungeon Small Key,Dungeon 3 - West,can_surf_dungeon
 Dungeon 3 - South west of torches,XP Crystals x15,XP Crystals,Dungeon 3 - West,can_surf_dungeon
 Dungeon 4 - Dungeon reward,Dungeon 4 Reward,Dungeon Reward,Dungeon 4,can_cross_gaps and can_destroy_rocks or can_surf_dungeon and can_destroy_rocks
-Dungeon 5 - Beat the boss,,Goal,Dungeon 5 - Boss,true
 Dungeon 5 - Central Item,Dark Key,Default,Dungeon 5 - West wing,can_clear_both_d5_arenas
 Family House Cave - Before shortcut,XP Crystals x20,XP Crystals,Family House Cave - Main,true
 Family House Cave - Hidden Tunnel,HP Crystal Shard,Default,Family House Cave - Main,true
@@ -113,9 +112,10 @@ Forest - Secret pond bush,Scarab,Scarab,Forest - Secret Path,can_destroy_bushes
 Forest - Secret within Secret,Energy Crystal Shard,Default,Forest - Secret Path,true
 Forest - Tunnel below big tree enemy,XP Crystals x45,XP Crystals,Forest - South,can_fight_lvl3
 Forest Grotto - After ramp,Explorer,Town NPC,Forest Grotto - West,true
-Forest Shop Item for sale 1,Energy Crystal Shard,Default,Forest Shop,can_obtain_super_crystals(7)
-Forest Shop Item for sale 2,Restoration Enhancer,Default,Forest Shop,can_obtain_super_crystals(12)
-Forest Shop Item for sale 3,Ancient Tablet,Default,Forest Shop,can_obtain_super_crystals(4)
+Forest Shop - Front item,Bush Merchant,Merchant NPC,Forest Shop,true
+Forest Shop - Item for sale 1,Energy Crystal Shard,Default,Forest Shop,can_free_bush_merchant and can_buy_from_bush_merchant(7)
+Forest Shop - Item for sale 2,Restoration Enhancer,Default,Forest Shop,can_free_bush_merchant and can_buy_from_bush_merchant(12)
+Forest Shop - Item for sale 3,Ancient Tablet,Default,Forest Shop,can_free_bush_merchant and can_buy_from_bush_merchant(4)
 Forest Shop Race - Reward,Spirit,Spirit,Forest Shop Race,can_use_springboards and can_race_spirits
 Green - Behind Closed Arena,XP Crystals x50,XP Crystals,Green - Town,can_surf_normal
 Green - Bridge Shortcut,XP Crystals x10,XP Crystals,Green - Town,can_fight
@@ -129,14 +129,15 @@ Green - Hidden before Island Arena,HP Crystal Shard,Default,Green - Town,can_fig
 Green - Island Arena Item,Boost,Default,Green - Island Arena,can_fight
 Green - Outside Dungeon 1 Cave,HP Crystal Shard,Default,Green - Outside Dungeon 1 Cave,true
 Green - River near Forest Entrance,Energy Crystal Shard,Default,Green - Crystal Grove,can_surf_normal
-Green - Shortcut to Town Pillars,Merchant,Town NPC,Green - Crystal Grove,true
+Green - Shortcut to Town Pillars,Town Merchant,Town NPC,Green - Crystal Grove,true
 Green Grotto - Before race,XP Crystals x25,XP Crystals,Green Grotto,can_fight
 Green Grotto - Corner,XP Crystals x15,XP Crystals,Green Grotto,true
 Green Grotto - Drop,Crystal Bullet,Default,Green Grotto - Drop,true
 Green Grotto - Race Reward,Spirit,Spirit,Green Grotto,can_race_spirits
-Jar Shop Item for sale 1,HP Crystal Shard,Default,Jar Shop,can_obtain_super_crystals(5)
-Jar Shop Item for sale 2,Advanced Energy,Default,Jar Shop,can_obtain_super_crystals(10)
-Jar Shop Item for sale 3,Blue Forest Map,Default,Jar Shop,can_obtain_super_crystals(5)
+Jar Shop - Front item,Jar Merchant,Merchant NPC,Jar Shop,can_destroy_pots
+Jar Shop - Item for sale 1,HP Crystal Shard,Default,Jar Shop,can_free_jar_merchant and can_buy_from_jar_merchant(5)
+Jar Shop - Item for sale 2,Advanced Energy,Default,Jar Shop,can_free_jar_merchant and can_buy_from_jar_merchant(10)
+Jar Shop - Item for sale 3,Blue Forest Map,Default,Jar Shop,can_free_jar_merchant and can_buy_from_jar_merchant(5)
 Junkyard - East pond,XP Crystals x65,XP Crystals,Junkyard - North,can_cross_gaps or can_surf_soiled
 Junkyard - Inside Sunken City,XP Crystals x65,XP Crystals,Junkyard - South,can_cross_gaps and can_surf_soiled
 Junkyard - South East,XP Crystals x25,XP Crystals,Junkyard - South,true
@@ -159,7 +160,6 @@ Sewers - Drop,HP Crystal Shard,Default,Sewers - West drop (right),can_surf_soile
 Sewers - Near Family House Cave,HP Crystal Shard,Default,Sewers - East,can_surf_soiled
 Sewers - North pot room,Scarab,Scarab,Sewers - West,can_surf_soiled and can_fight_lvl4 and can_destroy_pots
 Sewers - South pot room,Scarab,Scarab,Sewers - West,can_surf_soiled and can_destroy_pots or can_cross_gaps and can_destroy_pots
-Snow - Beat the Unchosen,,Goal,Snow,true
 Spirit Tower - Item,Spirit Dash,Default,Spirit Tower,true
 Starting Grotto - Entrance,XP Crystals x60,XP Crystals,Starting Grotto - Entrance,true
 Starting Grotto - North Corridor,XP Crystals x15,XP Crystals,Starting Grotto - Corridor,true
@@ -190,18 +190,19 @@ Swamp - South West Island Hidden in trees Item,Energy Crystal Shard,Default,Swam
 Swamp - Under rocks,HP Crystal Shard,Default,Swamp - Turtle's domain,can_cross_gaps and can_destroy_rocks and can_destroy_walls or can_surf_normal and can_destroy_rocks
 Swamp Jumps Grotto - Drop,HP Crystal Shard,Default,Swamp Jumps Grotto Drop,true
 Swamp Race - Reward,Spirit,Spirit,Swamp Race,can_race_spirits
-Swamp Shop Extra,XP Crystals x35,XP Crystals,Swamp Shop,true
-Swamp Shop Item for sale 1,Swamp Map,Default,Swamp Shop,can_obtain_super_crystals(5)
-Swamp Shop Item for sale 2,Lucky Heart,Default,Swamp Shop,can_obtain_super_crystals(15)
-Swamp Shop Item for sale 3,Ancient Tablet,Default,Swamp Shop,can_obtain_super_crystals(14)
+Swamp Shop - Extra,XP Crystals x35,XP Crystals,Swamp Shop,true
+Swamp Shop - Front item,Frogger Merchant,Merchant NPC,Swamp Shop,true
+Swamp Shop - Item for sale 1,Swamp Map,Default,Swamp Shop,can_free_frogger_merchant and can_buy_from_frogger_merchant(5)
+Swamp Shop - Item for sale 2,Lucky Heart,Default,Swamp Shop,can_free_frogger_merchant and can_buy_from_frogger_merchant(15)
+Swamp Shop - Item for sale 3,Ancient Tablet,Default,Swamp Shop,can_free_frogger_merchant and can_buy_from_frogger_merchant(14)
 Swamp Tower - Top of tower,Family Child,Town NPC,Swamp Tower,can_fight_lvl2 and can_surf_normal or can_fight_lvl2 and can_cross_gaps and can_use_springboards
-Town - Blacksmith Item for sale 1,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_obtain_super_crystals(5)
-Town - Blacksmith Item for sale 2,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_obtain_super_crystals(27)
-Town - Blacksmith Item for sale 3,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_obtain_super_crystals(92)
-Town - Blacksmith Item for sale 4,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_obtain_super_crystals(212)
-Town - Merchant Item for sale 1,Ancient Astrolabe,Default,Green - Town,can_free_mercant and can_obtain_super_crystals(65)
-Town - Merchant Item for sale 2,Compass,Default,Green - Town,can_free_mercant and can_obtain_super_crystals(2)
-Town - Merchant Item for sale 3,Village Star,Default,Green - Town,can_free_mercant and can_obtain_super_crystals(18)
+Town - Blacksmith Item for sale 1,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_buy_from_blacksmith(5)
+Town - Blacksmith Item for sale 2,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_buy_from_blacksmith(27)
+Town - Blacksmith Item for sale 3,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_buy_from_blacksmith(92)
+Town - Blacksmith Item for sale 4,Progressive Cannon,Default,Green - Town,can_free_blacksmith and can_buy_from_blacksmith(212)
+Town - Merchant Item for sale 1,Ancient Astrolabe,Default,Green - Town,can_free_town_mercant and can_buy_from_town_merchant(65)
+Town - Merchant Item for sale 2,Compass,Default,Green - Town,can_free_town_mercant and can_buy_from_town_merchant(2)
+Town - Merchant Item for sale 3,Village Star,Default,Green - Town,can_free_town_mercant and can_buy_from_town_merchant(18)
 Town - Plaza,Blacksmith,Town NPC,Green - Town,true
 Town - Scarab Collector Item for sale 1,Idol of protection,Default,Green - Town,can_free_scarab_collector and can_buy_from_scarab_collector_1
 Town - Scarab Collector Item for sale 2,HP Crystal Shard,Default,Green - Town,can_free_scarab_collector and can_buy_from_scarab_collector_2

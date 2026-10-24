@@ -112,7 +112,6 @@ public class DummyRandomizerEngine : IRandomizerEngine
             LocationPool.DungeonSmallKey,
             LocationPool.DungeonBigKey,
             LocationPool.DungeonReward,
-            LocationPool.Goal
         };
 
         if (GetSetting<ShuffleNpcs>().Enabled)

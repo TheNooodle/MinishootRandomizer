@@ -74,7 +74,7 @@ public class CoreLogicParser : ILogicParser
         Item spiritDash = _itemRepository.Get(Item.SpiritDash);
 
         Item blacksmith = _itemRepository.Get(Item.Blacksmith);
-        Item mercant = _itemRepository.Get(Item.Merchant);
+        Item mercant = _itemRepository.Get(Item.TownMerchant);
         Item scarabCollector = _itemRepository.Get(Item.ScarabCollector);
         Item bard = _itemRepository.Get(Item.Bard);
         Item familyChild = _itemRepository.Get(Item.FamilyChild);
@@ -126,7 +126,7 @@ public class CoreLogicParser : ILogicParser
             )},
             { "can_free_mercant", p => new LogicParsingResult(
                 p.State.HasItem(mercant),
-                new List<string>() {Item.Merchant}
+                new List<string>() {Item.TownMerchant}
             )},
             { "can_obtain_super_crystals", p => new LogicParsingResult(
                 CanObtainSuperCrystals(p),

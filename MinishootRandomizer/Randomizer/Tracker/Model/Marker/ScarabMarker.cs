@@ -16,7 +16,7 @@ public class ScarabMarker : AbstractMarker
         _scarabLocations = scarabLocations;
     }
 
-    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, ILogicStateProvider logicStateProvider)
+    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         ShuffleScarabs shuffleScarabs = engine.GetSetting<ShuffleScarabs>();
         LogicAccessibility newAccessibility = LogicAccessibility.Inaccessible;

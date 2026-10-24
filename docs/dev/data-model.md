@@ -4,12 +4,13 @@ This document describes the data model used by the randomizer and the relationsh
 
 ## Overview
 
-The world is represented as a graph of regions connected by transitions. Locations belong to regions and represent places where an item can be collected. Zones group regions and locations according to game scenes or larger gameplay areas.
+The world is represented as a graph of regions connected by transitions. Locations belong to regions and represent places where an item can be collected. Events belong to regions and represent one-time world occurrences, such as a boss beaten or an area cleared. Zones group regions and locations according to game scenes or larger gameplay areas.
 
 ```text
 Zone
   +-- Region
         +-- Location
+        +-- Event
         +-- outgoing Transition -> Region
 
 Location <-> Item
@@ -80,7 +81,6 @@ Items are loaded lazily on the first `Get()` or `GetAll()` call and cached in a 
 
 - `Default`;
 - `XpCrystals`;
-- `Goal`.
 - and more...
 
 Concrete location types describe how a location is represented in the game:
@@ -91,10 +91,9 @@ Concrete location types describe how a location is represented in the game:
 - `LinearShopLocation` and `ChoiceShopLocation` represent shop slots;
 - `DestroyableLocation` targets an object such as a pot, bush or rock;
 - `SpiritLocation` represents a spirit race;
-- `DungeonRewardLocation` represents a dungeon reward;
-- `GoalLocation` represents a completion goal.
+- `DungeonRewardLocation` represents a dungeon reward.
 
-`DictionaryLocationFactory` selects the concrete type using hardcoded mappings, the location pool and naming conventions. It also contains the Unity selectors, coordinates, shop metadata and goal mappings needed to instantiate the game-facing location.
+`DictionaryLocationFactory` selects the concrete type using hardcoded mappings, the location pool and naming conventions. It also contains the Unity selectors, coordinates and shop metadata needed to instantiate the game-facing location.
 
 This means adding a row to `locations.csv` is not always sufficient. New location names usually also need a factory mapping or a supported naming/pool convention.
 
@@ -155,6 +154,32 @@ Locations are loaded lazily and cached by identifier. Invalid location pools or 
 
 Both origin and destination names must match region identifiers exactly. A typo creates a broken graph relationship rather than a typed reference error at compile time.
 
+## Events
+
+`Model/Event/Event.cs` represents a one-time world occurrence, such as a boss beaten, an area cleared, or a completion objective reached. An event has:
+
+- an `Identifier`;
+- an ingame `Description` displayed to the player;
+- a `Region` name where the event happens;
+- a `LogicRule` determining whether the event can be completed;
+- an `EventType` (`Boss`, `Encounter` or `Goal`).
+
+Completion goals that used to be modeled as `Goal` pool locations (such as "Dungeon 5 - Beat the boss" or "Snow - Beat the Unchosen") are now carried by `Goal` events. The victory plumbing itself (`Goals` enum, `BossPatcher`, `CompletionGoals` setting) is unchanged.
+
+### Event CSV
+
+`Resources/events.csv` has the following columns:
+
+| Column | Meaning |
+| --- | --- |
+| `Name` | Unique event identifier. |
+| `Ingame description` | Human-readable description shown in game. |
+| `Region` | Region where the event happens. |
+| `Logic rule` | Requirement for completing the event. |
+| `Type` | Value of `EventType`. |
+
+`CsvEventRepository` loads events lazily and caches them by identifier. An unknown identifier raises `EventNotFoundException`; an invalid `Type` value is logged and the row skipped. Like regions and transitions, events are parsed directly by the repository without a factory.
+
 ## Zones
 
 `Model/Zone/Zone.cs` groups regions under a game-facing area. A zone has:
@@ -192,7 +217,7 @@ Csv repository
         +-- Item factory ------> concrete Item
         +-- Location factory --> concrete Location
         +-- Zone factory ------> Zone
-        +-- direct parsing ----> Region / Transition
+        +-- direct parsing ----> Region / Transition / Event
 ```
 
 The main interfaces are:
@@ -201,7 +226,8 @@ The main interfaces are:
 - `ILocationRepository` and `ILocationFactory`;
 - `IRegionRepository`;
 - `IZoneRepository` and `IZoneFactory`;
-- `ITransitionRepository`.
+- `ITransitionRepository`;
+- `IEventRepository`.
 
 The repositories are registered as singletons by `InlineServiceDefinitionProvider`. Their data is loaded on demand and retained for the lifetime of the service.
 
@@ -218,6 +244,7 @@ The following relationships are required for a consistent world model:
 5. Every item identifier used by CSV data or logic must be supported by `DictionaryItemFactory` or an explicit item implementation.
 6. Every location that is instantiated at runtime must be supported by `DictionaryLocationFactory`.
 7. Pool names in CSV files must match the mappings in the corresponding repository.
+8. Every event region must reference an existing region, and every event logic rule must be supported by `CoreLogicParser`.
 
 The model intentionally uses string references instead of object references at load time. This keeps CSV data simple, but makes validation and naming consistency especially important.
 
@@ -246,6 +273,13 @@ When adding a new region or transition:
 3. Add the region to a zone when it belongs to a new or existing game area.
 4. Verify that all logic rules use supported parser names.
 5. Add region accessibility tests.
+
+When adding a new event:
+
+1. Add its row to `events.csv`.
+2. Use an existing region name and a supported logic rule.
+3. Use one of the `EventType` values in the `Type` column.
+4. Reference the event by identifier in tracker objective markers when it gates a completion goal.
 
 ## Related documentation
 

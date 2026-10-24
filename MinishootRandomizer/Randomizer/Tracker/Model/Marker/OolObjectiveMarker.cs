@@ -8,6 +8,10 @@ public class OolObjectiveMarker : ObjectiveMarker
     {
     }
 
+    public OolObjectiveMarker(Event targetEvent, Goals goal) : base(targetEvent, goal)
+    {
+    }
+
     public override int GetSortIndex()
     {
         return 9;

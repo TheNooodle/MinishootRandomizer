@@ -19,7 +19,7 @@ public class NpcMarker : AbstractMarker
         _npcIdentifier = npcIdentifier;
     }
 
-    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, ILogicStateProvider logicStateProvider)
+    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         ShuffleNpcs shuffleNpcs = engine.GetSetting<ShuffleNpcs>();
         if (shuffleNpcs.Enabled)

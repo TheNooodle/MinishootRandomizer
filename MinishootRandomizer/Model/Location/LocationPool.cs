@@ -9,6 +9,5 @@ public enum LocationPool
     Spirit,
     DungeonSmallKey,
     DungeonBigKey,
-    DungeonReward,
-    Goal
+    DungeonReward
 }

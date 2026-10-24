@@ -8,15 +8,17 @@ public class CoreMarkerFactory : IMarkerFactory
 {
     private readonly IObjectFinder _objectFinder;
     private readonly ILocationRepository _locationRepository;
+    private readonly IEventRepository _eventRepository;
     private readonly ILogger _logger = new NullLogger();
 
     private GameObject _markerParent;
     private GameObject _markerPrefab = null;
 
-    public CoreMarkerFactory(IObjectFinder objectFinder, ILocationRepository locationRepository, ILogger logger = null)
+    public CoreMarkerFactory(IObjectFinder objectFinder, ILocationRepository locationRepository, IEventRepository eventRepository, ILogger logger = null)
     {
         _objectFinder = objectFinder;
         _locationRepository = locationRepository;
+        _eventRepository = eventRepository;
         _logger = logger ?? new NullLogger();
     }
 
@@ -166,17 +168,28 @@ public class CoreMarkerFactory : IMarkerFactory
 
             if (objectiveMarkerData != null)
             {
-                Location objectiveLocation = _locationRepository.Get(objectiveMarkerData.ObjectiveLocationIdentifier);
-                if (objectiveLocation == null)
+                if (objectiveMarkerData.ObjectiveEventIdentifier != null)
                 {
-                    _logger.LogError($"Location {objectiveMarkerData.ObjectiveLocationIdentifier} not found while creating marker");
+                    Event objectiveEvent = _eventRepository.Get(objectiveMarkerData.ObjectiveEventIdentifier);
+                    ObjectiveMarker objectiveEventMarker = new ObjectiveMarker(objectiveEvent, objectiveMarkerData.ObjectiveGoal);
+                    OolObjectiveMarker oolObjectiveEventMarker = new OolObjectiveMarker(objectiveEvent, objectiveMarkerData.ObjectiveGoal);
+                    markerComponent.AddMarker(objectiveEventMarker);
+                    markerComponent.AddMarker(oolObjectiveEventMarker);
                 }
                 else
                 {
-                    ObjectiveMarker objectiveMarker = new ObjectiveMarker(objectiveLocation, objectiveMarkerData.ObjectiveGoal);
-                    OolObjectiveMarker oolObjectiveMarker = new OolObjectiveMarker(objectiveLocation, objectiveMarkerData.ObjectiveGoal);
-                    markerComponent.AddMarker(objectiveMarker);
-                    markerComponent.AddMarker(oolObjectiveMarker);
+                    Location objectiveLocation = _locationRepository.Get(objectiveMarkerData.ObjectiveLocationIdentifier);
+                    if (objectiveLocation == null)
+                    {
+                        _logger.LogError($"Location {objectiveMarkerData.ObjectiveLocationIdentifier} not found while creating marker");
+                    }
+                    else
+                    {
+                        ObjectiveMarker objectiveMarker = new ObjectiveMarker(objectiveLocation, objectiveMarkerData.ObjectiveGoal);
+                        OolObjectiveMarker oolObjectiveMarker = new OolObjectiveMarker(objectiveLocation, objectiveMarkerData.ObjectiveGoal);
+                        markerComponent.AddMarker(objectiveMarker);
+                        markerComponent.AddMarker(oolObjectiveMarker);
+                    }
                 }
             }
 

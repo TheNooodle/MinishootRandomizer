@@ -13,7 +13,7 @@ public class LocationMarker : AbstractMarker
         _locations = locations;
     }
 
-    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, ILogicStateProvider logicStateProvider)
+    public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         List<LocationPool> locationPools = engine.GetLocationPools();
         LogicAccessibility newAccessibility = LogicAccessibility.Inaccessible;

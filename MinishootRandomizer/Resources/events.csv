@@ -1,0 +1,14 @@
+﻿Name,Ingame description,Region,Logic rule,Type
+Abyss Tower cleared,Clear all encounters in the Abyss Tower,Abyss Tower,can_fight_lvl4,Encounter
+Beach boss beaten,Beat the Beach boss,Beach - Dungeon 3 Island,can_surf_normal and can_fight_lvl4,Boss
+Crystal Grove Temple boss beaten,Beat the Crystal Grove Temple boss,Crystal Grove Temple - North wing,can_fight_lvl2,Boss
+Crystal Grove Tower cleared,Clear all encounters in the Crystal Grove Tower,Crystal Grove Tower,can_fight_lvl3,Encounter
+Desert boss beaten,Beat the Desert boss,Desert,can_fight_lvl3,Boss
+Desert Temple boss beaten,Beat the Desert Temple boss,Desert Temple,can_cross_gaps and can_fight_lvl3 and can_light_torches and can_destroy_crystals,Boss
+Dungeon 5 boss beaten,Beat the Dungeon 5 boss,Dungeon 5 - Boss,true,Goal
+Dungeon 5 dark spirits beaten,Beat the 2 dark spirits in Dungeon 5,Dungeon 5 - West wing,can_clear_both_d5_arenas,Boss
+Forest boss beaten,Beat the Forest boss,Forest - South,can_fight_lvl3,Boss
+Sewers boss beaten,Beat the Sewers boss,Sewers - Central room,can_surf_soiled and can_fight_lvl4,Boss
+Sunken Temple boss beaten,Beat the Sunken Temple boss,Sunken Temple - North,can_fight_lvl4,Boss
+Swamp Tower cleared,Clear all encounters in the Swamp Tower,Swamp Tower,can_fight_lvl2 and can_surf_normal or can_fight_lvl2 and can_cross_gaps and can_use_springboards,Encounter
+Unchosen beaten at Snow,Beat the Unchosen in the Snow area,Snow,true,Goal

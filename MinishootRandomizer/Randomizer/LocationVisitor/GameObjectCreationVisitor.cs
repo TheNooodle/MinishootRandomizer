@@ -289,12 +289,6 @@ namespace MinishootRandomizer
             return new NullAction();
         }
 
-        public IPatchAction VisitGoal(GoalLocation location, Item item)
-        {
-            // do nothing
-            return new NullAction();
-        }
-
         private int ComputePrice(ShopLocation location)
         {
             if (location.DefaultCurrency == Currency.SuperCrystal)
