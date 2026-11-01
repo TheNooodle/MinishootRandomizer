@@ -679,6 +679,12 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<IItemViewFactory>(),
             sp.Get<ILogger>()
         ));
+        
+        ConfigurePatcher<SuperCrystalCapColorPatcher>(sp => new SuperCrystalCapColorPatcher(
+            sp.Get<IRandomizerEngine>(),
+            sp.Get<IObjectFinder>(),
+            sp.Get<ILogger>()
+        ));
     }
     
     private void ConfigurePatcher<T>(Func<IServiceContainer, T> factory) where T : class
@@ -698,6 +704,16 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             if (patcher.GetType().GetMethod("OnExitingGame") != null) {
                 gameEvents.ExitingGame += (GameEventDispatcher.ExitingGameHandler)Delegate.CreateDelegate(
                     typeof(GameEventDispatcher.ExitingGameHandler), patcher, "OnExitingGame");
+            }
+
+            if (patcher.GetType().GetMethod("OnPlayerCurrencyChanged") != null) {
+                gameEvents.PlayerCurrencyChanged += (GameEventDispatcher.PlayerCurrencyChangedHandler)Delegate.CreateDelegate(
+                    typeof(GameEventDispatcher.PlayerCurrencyChangedHandler), patcher, "OnPlayerCurrencyChanged");
+            }
+
+            if (patcher.GetType().GetMethod("OnItemCollected") != null) {
+                gameEvents.ItemCollected += (GameEventDispatcher.ItemCollectedHandler)Delegate.CreateDelegate(
+                    typeof(GameEventDispatcher.ItemCollectedHandler), patcher, "OnItemCollected");
             }
         });
     }

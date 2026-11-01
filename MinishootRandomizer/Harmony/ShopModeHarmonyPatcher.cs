@@ -5,17 +5,13 @@ namespace MinishootRandomizer;
 
 public class ShopModeHarmonyPatcher
 {
-    private const int MaxSuperCrystalsWithoutWallet = 10;
-    private const int MaxSuperCrystalsWithOneWallet = 50;
-
     [HarmonyPatch(typeof(PlayerState))]
     [HarmonyPatch("SetCurrency", MethodType.Normal)]
     public static class PlayerState_SetCurrency_Patch
     {
         public static void Prefix(ref Currency type, ref int increment)
         {
-            IRandomizerEngine randomizerEngine = Plugin.ServiceContainer.Get<IRandomizerEngine>();
-            if (!randomizerEngine.IsRandomized() || randomizerEngine.GetSetting<ShopModeSetting>().Value != ShopMode.Wallet)
+            if (!SuperCrystalCap.IsWalletMode())
             {
                 return;
             }
@@ -27,22 +23,8 @@ public class ShopModeHarmonyPatcher
                 return;
             }
 
-            int walletCount = 0;
-            for (int i = 0; i < 2; i++)
-            {
-                if (WorldState.Get("ProgressiveWallet" + i))
-                {
-                    walletCount++;
-                }
-            }
-
             // No wallet: 10 SuperCrystals max. One wallet: 50. Two or more: no limit.
-            if (walletCount >= 2)
-            {
-                return;
-            }
-
-            int cap = walletCount == 0 ? MaxSuperCrystalsWithoutWallet : MaxSuperCrystalsWithOneWallet;
+            int cap = SuperCrystalCap.GetCap();
             int current = PlayerState.Currency[type];
             if (current >= cap)
             {
@@ -52,6 +34,52 @@ public class ShopModeHarmonyPatcher
             {
                 increment = Math.Min(increment, cap - current);
             }
+        }
+    }
+
+    [HarmonyPatch(typeof(DropManager))]
+    [HarmonyPatch("EnemyDrop", MethodType.Normal)]
+    public static class DropManager_EnemyDrop_Patch
+    {
+        // Chance for a size 1 or 2 enemy to drop SuperCrystals when defeated.
+        private const float DropChanceSize1 = 0.10f;
+        private const float DropChanceSize2 = 0.25f;
+
+        // Dropped quantity is Tier * (Tier * SizeFactor), rounded up.
+        private const float SizeFactor1 = 0.3f;
+        private const float SizeFactor2 = 0.6f;
+
+        public static void Postfix(Enemy enemy)
+        {
+            if (!SuperCrystalCap.IsWalletMode() || enemy.IsInArena || enemy is Boss)
+            {
+                return;
+            }
+
+            float dropChance = enemy.Size switch
+            {
+                1 => DropChanceSize1,
+                2 => DropChanceSize2,
+                _ => 0f,
+            };
+            if (dropChance <= 0f || UnityEngine.Random.value >= dropChance)
+            {
+                return;
+            }
+
+            float sizeFactor = enemy.Size switch
+            {
+                1 => SizeFactor1,
+                2 => SizeFactor2,
+                _ => 0f,
+            };
+            int quantity = (int)Math.Ceiling(enemy.Tier * (enemy.Tier * sizeFactor));
+            if (quantity <= 0)
+            {
+                return;
+            }
+
+            DropManager.Pop(Drop.Type.CrystalSuper, enemy.transform.position, quantity);
         }
     }
 }
