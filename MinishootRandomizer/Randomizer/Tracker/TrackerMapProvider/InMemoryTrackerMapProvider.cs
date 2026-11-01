@@ -531,9 +531,9 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                 new MarkerData(
                     markerName: "Forest Shop",
                     locationNames: new List<string> {
-                        "Forest Shop Item for sale 1",
-                        "Forest Shop Item for sale 2",
-                        "Forest Shop Item for sale 3",
+                        "Forest Shop - Item for sale 1",
+                        "Forest Shop - Item for sale 2",
+                        "Forest Shop - Item for sale 3",
                         "Forest Shop Race - Reward"
                     },
                     coordinates: new List<Tuple<float, float>> {
@@ -634,9 +634,9 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                 new MarkerData(
                     markerName: "Jar Shop",
                     locationNames: new List<string> {
-                        "Jar Shop Item for sale 1",
-                        "Jar Shop Item for sale 2",
-                        "Jar Shop Item for sale 3",
+                        "Jar Shop - Item for sale 1",
+                        "Jar Shop - Item for sale 2",
+                        "Jar Shop - Item for sale 3",
                     },
                     coordinates: new List<Tuple<float, float>> {
                         new Tuple<float, float>(-1.54f, 0.40f),
@@ -895,10 +895,10 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                 new MarkerData(
                     markerName: "Swamp Shop",
                     locationNames: new List<string> {
-                        "Swamp Shop Item for sale 1",
-                        "Swamp Shop Item for sale 2",
-                        "Swamp Shop Item for sale 3",
-                        "Swamp Shop Extra",
+                        "Swamp Shop - Item for sale 1",
+                        "Swamp Shop - Item for sale 2",
+                        "Swamp Shop - Item for sale 3",
+                        "Swamp Shop - Extra",
                     },
                     coordinates: new List<Tuple<float, float>> {
                         new Tuple<float, float>(4.50f, 4.44f),

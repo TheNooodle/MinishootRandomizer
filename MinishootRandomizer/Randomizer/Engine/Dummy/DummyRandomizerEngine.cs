@@ -12,10 +12,10 @@ public class DummyRandomizerEngine : IRandomizerEngine
 
     private Dictionary<Type, ISetting> _settings = new()
     {
-        { typeof(ShuffleNpcs), new ShuffleNpcs(false) },
-        { typeof(ShuffleScarabs), new ShuffleScarabs(false) },
+        { typeof(ShuffleNpcs), new ShuffleNpcs(true) },
+        { typeof(ShuffleScarabs), new ShuffleScarabs(true) },
         { typeof(ShuffleXpShards), new ShuffleXpShards(true) },
-        { typeof(ShuffleSpirits), new ShuffleSpirits(false) },
+        { typeof(ShuffleSpirits), new ShuffleSpirits(true) },
         { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(true) },
         { typeof(ShuffleBossKeys), new ShuffleBossKeys(true) },
         { typeof(TrapItemsAppearance), new TrapItemsAppearance(TrapItemsAppearanceValue.MajorItems) },
@@ -237,7 +237,7 @@ Desert - On the river: Idol of time
 Desert - Under ruins: Power of protection
 Desert Grotto - Both torches lighted: Small Key (Dungeon 2)
 Desert Race - Reward: XP Crystals x140
-Desert Temple - Boss reward: Merchant
+Desert Temple - Boss reward: Town Merchant
 Desert Temple - North East pot: HP Crystal Shard
 Desert Temple - Secret room: Small Key (Dungeon 2)
 Dungeon 1 - Central item: HP Crystal Shard
@@ -310,9 +310,9 @@ Forest - Secret pond bush: XP Crystals x5
 Forest - Secret within Secret: Spirit
 Forest - Tunnel below big tree enemy: XP Crystals x10
 Forest Grotto - After ramp: Progressive Cannon
-Forest Shop Item for sale 1: XP Crystals x25
-Forest Shop Item for sale 2: HP Crystal Shard
-Forest Shop Item for sale 3: XP Crystals x15
+Forest Shop - Item for sale 1: XP Crystals x25
+Forest Shop - Item for sale 2: HP Crystal Shard
+Forest Shop - Item for sale 3: XP Crystals x15
 Forest Shop Race - Reward: HP Crystal Shard
 Green - Behind Closed Arena: Overcharge
 Green - Bridge Shortcut: Progressive Cannon
@@ -331,9 +331,9 @@ Green Grotto - Before race: HP Crystal Shard
 Green Grotto - Corner: XP Crystals x60
 Green Grotto - Drop: Scarab
 Green Grotto - Race Reward: XP Crystals x55
-Jar Shop Item for sale 1: Lucky Heart
-Jar Shop Item for sale 2: Primordial Scarab Dialog
-Jar Shop Item for sale 3: Energy Crystal Shard
+Jar Shop - Item for sale 1: Lucky Heart
+Jar Shop - Item for sale 2: Primordial Scarab Dialog
+Jar Shop - Item for sale 3: Energy Crystal Shard
 Junkyard - East pond: XP Crystals x20
 Junkyard - Inside Sunken City: XP Crystals x75
 Junkyard - South East: XP Crystals x10
@@ -386,10 +386,10 @@ Swamp - South West Island Hidden in trees Item: XP Crystals x20
 Swamp - Under rocks: XP Crystals x15
 Swamp Jumps Grotto - Drop: Vengeful Talisman
 Swamp Race - Reward: Scarab
-Swamp Shop Item for sale 1: XP Crystals x65
-Swamp Shop Item for sale 2: Scarab
-Swamp Shop Item for sale 3: XP Crystals x10
-Swamp Shop Extra: XP Crystals x5
+Swamp Shop - Item for sale 1: XP Crystals x65
+Swamp Shop - Item for sale 2: Scarab
+Swamp Shop - Item for sale 3: XP Crystals x10
+Swamp Shop - Extra: XP Crystals x5
 Swamp Tower - Top of tower: XP Crystals x45
 Town - Blacksmith Item for sale 1: HP Crystal Shard
 Town - Blacksmith Item for sale 2: XP Crystals x15
@@ -398,7 +398,7 @@ Town - Blacksmith Item for sale 4: Scarab
 Town - Merchant Item for sale 1: XP Crystals x100
 Town - Merchant Item for sale 2: HP Crystal Shard
 Town - Merchant Item for sale 3: Small Key (Dungeon 3)
-Town - Plaza: Blue Surf
+Town - Plaza: Progressive Wallet
 Town - Scarab Collector Item for sale 1: XP Crystals x70
 Town - Scarab Collector Item for sale 2: Primordial Scarab Dialog
 Town - Scarab Collector Item for sale 3: XP Crystals x40

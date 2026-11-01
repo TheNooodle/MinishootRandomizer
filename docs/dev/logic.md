@@ -94,7 +94,10 @@ All built-in rules are declared in the rule table in `CoreLogicParser.ParseRule(
 | --- | --- |
 | `true` | Always succeeds. |
 | `can_free_blacksmith` | Requires the Blacksmith item. |
-| `can_free_mercant` | Requires the Merchant item. |
+| `can_free_town_mercant` | Requires the Town Merchant item. |
+| `can_free_bush_merchant` | Requires the Bush Merchant item. |
+| `can_free_jar_merchant` | Requires the Jar Merchant item. |
+| `can_free_frogger_merchant` | Requires the Frogger Merchant item. |
 | `can_free_scarab_collector` | Requires the Scarab Collector item. |
 | `can_free_bard` | Requires the Bard item. |
 | `can_free_family` | Requires Family Child, Family Parent 1 and Family Parent 2. |
@@ -152,6 +155,11 @@ Dash requirements (gaps, springboards, spirit races and compound rules) accept P
 | `have_d3_keys(n)` | Requires at least `n` Dungeon 3 small keys. |
 | `have_d3_boss_key` | Requires the Dungeon 3 boss key. |
 | `can_buy_from_scarab_collector_1` through `_6` | Requires `index * scarab_items_cost` Scarabs, where the setting defaults to 3. |
+| `can_buy_from_blacksmith(n)` | Wallet shop mode: requires enough Progressive Wallet for the `n` super crystals price. Legacy shop mode: falls back to `can_obtain_super_crystals`. |
+| `can_buy_from_bush_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Forest Shop merchant. |
+| `can_buy_from_frogger_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Swamp Shop merchant. |
+| `can_buy_from_jar_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Jar Shop merchant. |
+| `can_buy_from_town_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Town merchant. |
 | `have_all_spirits` | Requires the configured spirit tower requirement, defaulting to 8 spirits. |
 
 ### World progression and goals

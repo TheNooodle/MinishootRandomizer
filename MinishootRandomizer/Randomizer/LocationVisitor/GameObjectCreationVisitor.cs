@@ -27,19 +27,19 @@ namespace MinishootRandomizer
                 "Town - Merchant Item for sale 3",
             }),
             new ShopReplacementData("MercantBusher", new List<string> {
-                "Forest Shop Item for sale 1",
-                "Forest Shop Item for sale 2",
-                "Forest Shop Item for sale 3",
+                "Forest Shop - Item for sale 1",
+                "Forest Shop - Item for sale 2",
+                "Forest Shop - Item for sale 3",
             }),
             new ShopReplacementData("MercantJar", new List<string> {
-                "Jar Shop Item for sale 1",
-                "Jar Shop Item for sale 2",
-                "Jar Shop Item for sale 3",
+                "Jar Shop - Item for sale 1",
+                "Jar Shop - Item for sale 2",
+                "Jar Shop - Item for sale 3",
             }),
             new ShopReplacementData("MercantFrogger", new List<string> {
-                "Swamp Shop Item for sale 1",
-                "Swamp Shop Item for sale 2",
-                "Swamp Shop Item for sale 3",
+                "Swamp Shop - Item for sale 1",
+                "Swamp Shop - Item for sale 2",
+                "Swamp Shop - Item for sale 3",
             }),
         };
 

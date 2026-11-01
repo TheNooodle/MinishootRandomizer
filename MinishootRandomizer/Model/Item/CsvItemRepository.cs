@@ -14,7 +14,6 @@ public class CsvItemRepository : IItemRepository
         "Bush Merchant",
         "Jar Merchant",
         "Frogger Merchant",
-        "Progressive Wallet",
         "Small Keyring (Dungeon 1)",
         "Small Keyring (Dungeon 2)",
         "Small Keyring (Dungeon 3)"

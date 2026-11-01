@@ -149,7 +149,7 @@ namespace MinishootRandomizer
             { "Swamp - Blocked tunnel", new ShardLocationReplacementData(190f, 120f, 0f) },
             { "Swamp - Hidden Before Big Enemy", new ShardLocationReplacementData(109f, 159f, 0f) },
             { "Swamp - Near cracked wall", new ShardLocationReplacementData(164f, 187f, 0f) },
-            { "Swamp Shop Extra", new ShardLocationReplacementData(-479f, 142f, 0f) },
+            { "Swamp Shop - Extra", new ShardLocationReplacementData(-479f, 142f, 0f) },
             { "Town Pillars - Hidden below bridge", new ShardLocationReplacementData(-26f, 18f, 0f) }
         };
 
@@ -183,15 +183,15 @@ namespace MinishootRandomizer
 
         private static Dictionary<string, ChoiceShopLocationReplacementData> _choiceShopLocationToReplacementData = new()
         {
-            {"Forest Shop Item for sale 1", new ChoiceShopLocationReplacementData("MercantBusher", 7, Currency.SuperCrystal, "CaveEnergy0")},
-            {"Forest Shop Item for sale 2", new ChoiceShopLocationReplacementData("MercantBusher", 12, Currency.SuperCrystal, "PickupModuleXpGain")},
-            {"Forest Shop Item for sale 3", new ChoiceShopLocationReplacementData("MercantBusher", 4, Currency.SuperCrystal, "LorePickup1")},
-            {"Jar Shop Item for sale 1", new ChoiceShopLocationReplacementData("MercantJar", 5, Currency.SuperCrystal, "CaveHp5")},
-            {"Jar Shop Item for sale 2", new ChoiceShopLocationReplacementData("MercantJar", 10, Currency.SuperCrystal, "PickupModuleBoostCost")},
-            {"Jar Shop Item for sale 3", new ChoiceShopLocationReplacementData("MercantJar", 5, Currency.SuperCrystal, "MapPickupForest")},
-            {"Swamp Shop Item for sale 1", new ChoiceShopLocationReplacementData("MercantFrogger", 5, Currency.SuperCrystal, "MapPickupSwamp")},
-            {"Swamp Shop Item for sale 2", new ChoiceShopLocationReplacementData("MercantFrogger", 15, Currency.SuperCrystal, "PickupModuleHpDrop")},
-            {"Swamp Shop Item for sale 3", new ChoiceShopLocationReplacementData("MercantFrogger", 14, Currency.SuperCrystal, "LorePickup3")},
+            {"Forest Shop - Item for sale 1", new ChoiceShopLocationReplacementData("MercantBusher", 7, Currency.SuperCrystal, "CaveEnergy0")},
+            {"Forest Shop - Item for sale 2", new ChoiceShopLocationReplacementData("MercantBusher", 12, Currency.SuperCrystal, "PickupModuleXpGain")},
+            {"Forest Shop - Item for sale 3", new ChoiceShopLocationReplacementData("MercantBusher", 4, Currency.SuperCrystal, "LorePickup1")},
+            {"Jar Shop - Item for sale 1", new ChoiceShopLocationReplacementData("MercantJar", 5, Currency.SuperCrystal, "CaveHp5")},
+            {"Jar Shop - Item for sale 2", new ChoiceShopLocationReplacementData("MercantJar", 10, Currency.SuperCrystal, "PickupModuleBoostCost")},
+            {"Jar Shop - Item for sale 3", new ChoiceShopLocationReplacementData("MercantJar", 5, Currency.SuperCrystal, "MapPickupForest")},
+            {"Swamp Shop - Item for sale 1", new ChoiceShopLocationReplacementData("MercantFrogger", 5, Currency.SuperCrystal, "MapPickupSwamp")},
+            {"Swamp Shop - Item for sale 2", new ChoiceShopLocationReplacementData("MercantFrogger", 15, Currency.SuperCrystal, "PickupModuleHpDrop")},
+            {"Swamp Shop - Item for sale 3", new ChoiceShopLocationReplacementData("MercantFrogger", 14, Currency.SuperCrystal, "LorePickup3")},
             {"Town - Merchant Item for sale 1", new ChoiceShopLocationReplacementData("MercantHub", 65, Currency.SuperCrystal, "PickupModuleCompass")},
             {"Town - Merchant Item for sale 2", new ChoiceShopLocationReplacementData("MercantHub", 2, Currency.SuperCrystal, "PickupModuleCollectableScan")},
             {"Town - Merchant Item for sale 3", new ChoiceShopLocationReplacementData("MercantHub", 18, Currency.SuperCrystal, "PickupModuleTeleport")},

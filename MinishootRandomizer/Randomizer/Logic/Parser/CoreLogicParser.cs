@@ -127,7 +127,7 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(blacksmith),
                 new List<string>() {Item.Blacksmith}
             )},
-            { "can_free_mercant", p => new LogicParsingResult(
+            { "can_free_town_mercant", p => new LogicParsingResult(
                 p.State.HasItem(mercant),
                 new List<string>() {Item.TownMerchant}
             )},
