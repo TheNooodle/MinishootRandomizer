@@ -1,7 +1,23 @@
+using System.Collections.Generic;
+
 namespace MinishootRandomizer;
 
 public class SmallKeyItem : Item
 {
+    private static readonly Dictionary<int, int> _dungeonIdToSmallKeyCount = new()
+    {
+        { 1, 4 },
+        { 2, 4 },
+        { 3, 5 },
+    };
+
+    public static IReadOnlyDictionary<int, int> DungeonIdToSmallKeyCount => _dungeonIdToSmallKeyCount;
+
+    public static int GetMaxSmallKeyCount(int dungeonId)
+    {
+        return _dungeonIdToSmallKeyCount[dungeonId];
+    }
+
     public int DungeonId { get; private set; }
 
     public SmallKeyItem(string identifier, ItemCategory category, int dungeonId) : base(identifier, category)

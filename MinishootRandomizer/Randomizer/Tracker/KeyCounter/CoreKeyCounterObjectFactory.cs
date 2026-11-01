@@ -16,13 +16,6 @@ public class CoreKeyCounterObjectFactory : IKeyCounterObjectFactory
     private readonly ICachePool<SpriteData> _smallKeySpriteCache;
     private readonly ICachePool<SpriteData> _bossKeySpriteCache;
 
-    private static Dictionary<int, int> _dungeonIdToSmallKeyCount = new Dictionary<int, int>()
-    {
-        { 1, 4 },
-        { 2, 4 },
-        { 3, 5 },
-    };
-
     public CoreKeyCounterObjectFactory(
         IObjectFinder objectFinder,
         ITextGameObjectFactory textGameObjectFactory,
@@ -66,7 +59,7 @@ public class CoreKeyCounterObjectFactory : IKeyCounterObjectFactory
         layout.childControlWidth = false;
         layout.childControlHeight = false;
 
-        foreach (KeyValuePair<int, int> dungeon in _dungeonIdToSmallKeyCount)
+        foreach (KeyValuePair<int, int> dungeon in SmallKeyItem.DungeonIdToSmallKeyCount)
         {
             CreateKeyCounterGameObject(
                 keyCounterViewObject,
