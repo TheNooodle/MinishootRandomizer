@@ -46,18 +46,17 @@ public class WorldStateProgressionStorage : IProgressionStorage
         string eventName = eventToCheck.Identifier;
         return eventName switch
         {
-            // @TODO: replace with proper WorldState values
-            "Abyss Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Beach boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Crystal Grove Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Crystal Grove Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Desert boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Desert Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Dungeon 5 dark spirits beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Forest boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Sewers boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Sunken Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
-            "Swamp Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Abyss Tower cleared" => WorldState.Get("TowerEncounterClose6"),
+            "Beach boss beaten" => WorldState.Get("Overworld 414 Miniboss Sheller T3 S3"),
+            "Crystal Grove Temple boss beaten" => WorldState.Get("Temple1 075 Miniboss ScarabA T1 S3"),
+            "Crystal Grove Tower cleared" => WorldState.Get("TowerEncounterClose4"),
+            "Desert boss beaten" => WorldState.Get("Overworld 074 Miniboss Snaker T1 S3"),
+            "Desert Temple boss beaten" => WorldState.Get("Temple2 169 Miniboss ScarabB T1 S3"),
+            "Dungeon 5 dark spirits beaten" => WorldState.Get("Dungeon5 066 Miniboss Darker T3 S3") && WorldState.Get("Dungeon5 067 Miniboss Darker T3 S3"),
+            "Forest boss beaten" => WorldState.Get("Overworld 410 Miniboss Busher T1 S3"),
+            "Sewers boss beaten" => WorldState.Get("Cave 328 Miniboss Blober T3 S3"),
+            "Sunken Temple boss beaten" => WorldState.Get("Temple3 095 Miniboss ScarabC T1 S3"),
+            "Swamp Tower cleared" => WorldState.Get("TowerEncounterClose1"),
             _ => throw new ArgumentException($"Unknown {eventName} event to check completion!")
         };
     }
