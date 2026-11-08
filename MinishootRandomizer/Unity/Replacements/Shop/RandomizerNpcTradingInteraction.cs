@@ -8,6 +8,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 {
     private IRandomizerEngine _randomizerEngine;
     private IItemPresentationProvider _itemPresentationProvider;
+    private ISpriteProvider _spriteProvider;
     private GameEventDispatcher _gameEventDispatcher;
     private ILogger _logger = new NullLogger();
 
@@ -24,6 +25,16 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
     private Dictionary<string, ItemPresentation> _itemPresentations = new Dictionary<string, ItemPresentation>();
 
     public ItemType ItemType { get; set; } = ItemType.NextPickup;
+
+    public Merchants? Merchants { get; set; } = null;
+
+    private bool IsBountyMode
+    {
+        get
+        {
+            return Merchants.HasValue && _randomizerEngine.GetSetting<ShopModeSetting>().Value == ShopMode.Bounties;
+        }
+    }
 
     private bool HasInteractionLeft
     {
@@ -58,6 +69,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 
         _randomizerEngine = Plugin.ServiceContainer.Get<IRandomizerEngine>();
         _itemPresentationProvider = Plugin.ServiceContainer.Get<IItemPresentationProvider>();
+        _spriteProvider = Plugin.ServiceContainer.Get<ISpriteProvider>();
         _gameEventDispatcher = Plugin.ServiceContainer.Get<GameEventDispatcher>();
         _logger = Plugin.ServiceContainer.Get<ILogger>();
     }
@@ -92,7 +104,6 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 
         if (_active && HasInteractionLeft)
         {
-            UpdatePromptPos();
             if (num > _npc.DistanceGreet * 1.05f)
             {
                 Hide();
@@ -158,24 +169,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         {
             Player.Emote.Play(Emotes.Question);
             PopDialog(itemPresentation);
-
-            // @TODO: import DOTween
-            // Player.Instance.InputPrompt.PopOut();
-            UpdatePromptPos(forcePop: true);
         }
-    }
-
-    private void UpdatePromptPos(bool forcePop = false)
-    {
-        // @TODO: import DOTween
-        // bool flag = Player.Position.x < npc.transform.position.x - 0.4f;
-        // bool flag2 = Player.Position.x > npc.transform.position.x + 0.4f;
-        // if (forcePop || (flag && !Player.Instance.InputPromptLiteLeft.isActiveAndEnabled) || (flag2 && !Player.Instance.InputPromptLiteRight.isActiveAndEnabled))
-        // {
-        //     Player.Instance.InputPromptLiteLeft.PopOut();
-        //     Player.Instance.InputPromptLiteRight.PopOut();
-        //     (flag ? Player.Instance.InputPromptLiteLeft : Player.Instance.InputPromptLiteRight).PopIn("Interact", overridePromptText);
-        // }
     }
 
     private void PopDialog(ItemPresentation itemPresentation)
@@ -186,7 +180,17 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
             string title = itemPresentation.Name;
             string desc = itemPresentation.Description;
             Sprite icon = itemPresentation.SpriteData.Sprite;
-            _dialog.Pop(transform.position, ItemType, Interaction.Trade, title, desc, icon, _currentSlot.Price, _currentSlot.Currency, false, _dialogOffset);
+            int amount = _currentSlot.Price;
+            if (IsBountyMode)
+            {
+                amount = 0;
+                if (!_randomizerEngine.IsBountyCompleted(Merchants.Value))
+                {
+                    icon = _spriteProvider.GetSprite("Medal").Sprite;
+                    desc = _randomizerEngine.GetBounty(Merchants.Value).Description;
+                }
+            }
+            _dialog.Pop(transform.position, ItemType, Interaction.Trade, title, desc, icon, amount, _currentSlot.Currency, false, _dialogOffset);
         }
         catch (SpriteNotFound)
         {
@@ -214,29 +218,37 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
     private void TryTrade()
     {
         bool isItemSelected = _currentSlot != null;
-        if (PlayerState.Currency[_currentSlot.Currency] >= _currentSlot.Price && isItemSelected)
+        if (IsBountyMode)
         {
-            PlayerState.SetCurrency(_currentSlot.Currency, -_currentSlot.Price);
-
-            if (_currentPickup != null)
+            if (isItemSelected && _randomizerEngine.IsBountyCompleted(Merchants.Value))
             {
-                // The randomizer engine and the event dispatcher are called within the pickup's Collect method.
-                _currentPickup.Collect();
+                CollectCurrentSlot();
+                Fx.PickupBuy();
+
+                Hide();
             }
             else
             {
-                _currentSlot.Item.Collect();
-                _randomizerEngine.CheckLocation(_currentSlot.Location);
-                _gameEventDispatcher.DispatchItemCollected(_currentSlot.Item);
+                Player.Emote.Play(Emotes.Shameful, 0.8f);
+                if (isItemSelected)
+                {
+                    _dialog.TradeDenied();
+                }
             }
+
+            return;
+        }
+
+        if (PlayerState.Currency[_currentSlot.Currency] >= _currentSlot.Price && isItemSelected)
+        {
+            PlayerState.SetCurrency(_currentSlot.Currency, -_currentSlot.Price);
+            CollectCurrentSlot();
             Fx.PickupBuy();
 
             Hide();
         }
         else
         {
-            // @TODO: import DOTween
-            // NpcFx.Sad(npc.Tweenable, npc.Id);
             Player.Emote.Play(Emotes.Shameful, 0.8f);
             if (isItemSelected)
             {
@@ -246,9 +258,24 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         }
     }
 
+    private void CollectCurrentSlot()
+    {
+        if (_currentPickup != null)
+        {
+            // The randomizer engine and the event dispatcher are called within the pickup's Collect method.
+            _currentPickup.Collect();
+        }
+        else
+        {
+            _currentSlot.Item.Collect();
+            _randomizerEngine.CheckLocation(_currentSlot.Location);
+            _gameEventDispatcher.DispatchItemCollected(_currentSlot.Item);
+        }
+    }
+
     private void ShowCurrency()
     {
-        if (_currentSlot != null)
+        if (_currentSlot != null && !IsBountyMode)
         {
             UIManager.HUD.ItemViewHud.CurrenciesView[_currentSlot.Currency].Appear(popOutAuto: false);
         }
@@ -256,7 +283,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 
     private void HideCurrency()
     {
-        if (_currentSlot != null)
+        if (_currentSlot != null && !IsBountyMode)
         {
             UIManager.HUD.ItemViewHud.CurrenciesView[_currentSlot.Currency].Disappear(withDelay: false);
         }

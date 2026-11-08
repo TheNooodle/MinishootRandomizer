@@ -51,11 +51,14 @@
     <EmbeddedResource Include="Resources/images/maps/sewers.png" />
     <EmbeddedResource Include="Resources/images/maps/starting_grotto.png" />
     <EmbeddedResource Include="Resources/images/maps/sunken_temple.png" />
+    <EmbeddedResource Include="Resources/images/medal_marker_simple.png" />
+    <EmbeddedResource Include="Resources/images/medal_marker.png" />
+    <EmbeddedResource Include="Resources/images/medal.png" />
     <EmbeddedResource Include="Resources/images/npc_marker_simple.png" />
     <EmbeddedResource Include="Resources/images/npc_marker.png" />
     <EmbeddedResource Include="Resources/images/palm_tree.png" />
-    <EmbeddedResource Include="Resources/images/rock.png" />
     <EmbeddedResource Include="Resources/images/prim_scarab_dialog.png" />
+    <EmbeddedResource Include="Resources/images/rock.png" />
     <EmbeddedResource Include="Resources/images/scarab_marker_simple.png" />
     <EmbeddedResource Include="Resources/images/scarab_marker.png" />
     <EmbeddedResource Include="Resources/images/scarab.png" />
@@ -64,8 +67,8 @@
     <EmbeddedResource Include="Resources/images/spirit_marker_simple.png" />
     <EmbeddedResource Include="Resources/images/spirit_marker.png" />
     <EmbeddedResource Include="Resources/images/spirit.png" />
-    <EmbeddedResource Include="Resources/images/super_crystal.png" />
     <EmbeddedResource Include="Resources/images/super_crystal_plus.png" />
+    <EmbeddedResource Include="Resources/images/super_crystal.png" />
     <EmbeddedResource Include="Resources/images/tick.png" />
     <EmbeddedResource Include="Resources/images/torch_lit.png" />
   </ItemGroup>

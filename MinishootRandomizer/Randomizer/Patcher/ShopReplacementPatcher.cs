@@ -16,6 +16,15 @@ public class ShopReplacementPatcher
         { "MercantFrogger", ItemType.SelectedPickup },
     };
 
+    private Dictionary<string, Merchants> npcMerchantsMapping = new Dictionary<string, Merchants>
+    {
+        { "Blacksmith", Merchants.Blacksmith },
+        { "MercantHub", Merchants.TownMerchant },
+        { "MercantBusher", Merchants.BushMerchant },
+        { "MercantJar", Merchants.JarMerchant },
+        { "MercantFrogger", Merchants.FroggerMerchant },
+    };
+
     private readonly IRandomizerEngine _randomizerEngine;
     private readonly IObjectFinder _objectFinder;
     private readonly ILogger _logger = new NullLogger();
@@ -61,6 +70,10 @@ public class ShopReplacementPatcher
                 replaceComponentAction.OnComponentAdded += (RandomizerNpcTradingInteraction randomizerNpcTradingInteraction) =>
                 {
                     randomizerNpcTradingInteraction.ItemType = npcItemTypeMapping[npcObject.gameObject.name];
+                    if (npcMerchantsMapping.TryGetValue(npcObject.gameObject.name, out Merchants merchant))
+                    {
+                        randomizerNpcTradingInteraction.Merchants = merchant;
+                    }
                 };
                 LoggableAction loggableAction = new LoggableAction(replaceComponentAction, _logger);
                 _patchActions.Add(npcObject.gameObject.name, loggableAction);
