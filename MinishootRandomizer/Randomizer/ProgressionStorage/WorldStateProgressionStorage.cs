@@ -40,4 +40,25 @@ public class WorldStateProgressionStorage : IProgressionStorage
     {
         return _itemCounter.GetCount();
     }
+
+    public bool IsEventCompleted(Event eventToCheck)
+    {
+        string eventName = eventToCheck.Identifier;
+        return eventName switch
+        {
+            // @TODO: replace with proper WorldState values
+            "Abyss Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Beach boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Crystal Grove Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Crystal Grove Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Desert boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Desert Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Dungeon 5 dark spirits beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Forest boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Sewers boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Sunken Temple boss beaten" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            "Swamp Tower cleared" => WorldState.Get("Dungeon5 167 Boss4 T3 S3"),
+            _ => throw new ArgumentException($"Unknown {eventName} event to check completion!")
+        };
+    }
 }

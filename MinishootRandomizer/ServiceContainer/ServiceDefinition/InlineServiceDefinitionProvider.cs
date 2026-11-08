@@ -273,6 +273,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<IItemRepository>(),
             sp.Get<ILocationRepository>(),
             sp.Get<IProgressionStorage>(),
+            sp.Get<IEventRepository>(),
             sp.Get<ILogger>()
         ));
         

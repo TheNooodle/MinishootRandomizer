@@ -6,4 +6,5 @@ public interface IProgressionStorage
     public int GetLocationCheckedCount();
     public bool IsLocationChecked(Location location);
     public bool IsGoalCompleted(Goals goal);
+    public bool IsEventCompleted(Event eventToCheck);
 }

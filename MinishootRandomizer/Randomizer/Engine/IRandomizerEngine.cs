@@ -13,6 +13,8 @@ namespace MinishootRandomizer
         public bool IsLocationChecked(Location location);
         public void CompleteGoal(Goals goal);
         public bool IsGoalCompleted(Goals goal);
+        public Event GetBounty(Merchants merchant);
+        public bool IsBountyCompleted(Merchants merchant);
         public bool IsRandomized();
         public void SetContext(RandomizerContext context);
         public void Initialize();

@@ -8,6 +8,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
     private readonly IItemRepository _itemRepository;
     private readonly ILocationRepository _locationRepository;
     private readonly IProgressionStorage _progressionStorage;
+    private readonly IEventRepository _eventRepository;
     private readonly ILogger _logger = new NullLogger();
 
     private Dictionary<Type, ISetting> _settings = new()
@@ -19,7 +20,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
         { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(true) },
         { typeof(ShuffleBossKeys), new ShuffleBossKeys(true) },
         { typeof(TrapItemsAppearance), new TrapItemsAppearance(TrapItemsAppearanceValue.MajorItems) },
-        { typeof(ShopModeSetting), new ShopModeSetting(ShopMode.Wallet) },
+        { typeof(ShopModeSetting), new ShopModeSetting(ShopMode.Bounties) },
         { typeof(ShopCostModifier), new ShopCostModifier(50) },
         { typeof(ScarabItemsCost), new ScarabItemsCost(2) },
         { typeof(SpiritTowerRequirement), new SpiritTowerRequirement(5) },
@@ -40,16 +41,27 @@ public class DummyRandomizerEngine : IRandomizerEngine
         { typeof(CompletionGoals), new CompletionGoals(Goals.Dungeon5AndSnow) },
     };
 
+    private Dictionary<Merchants, string> _bounties = new()
+    {
+        { Merchants.Blacksmith, "Abyss Tower cleared"},
+        { Merchants.BushMerchant, "Beach boss beaten"},
+        { Merchants.FroggerMerchant, "Crystal Grove Temple boss beaten"},
+        { Merchants.JarMerchant, "Crystal Grove Tower cleared"},
+        { Merchants.TownMerchant, "Desert boss beaten"},
+    };
+
     public DummyRandomizerEngine(
         IItemRepository itemRepository,
         ILocationRepository locationRepository,
         IProgressionStorage progressionStorage,
+        IEventRepository eventRepository,
         ILogger logger = null
     )
     {
         _itemRepository = itemRepository;
         _locationRepository = locationRepository;
         _progressionStorage = progressionStorage;
+        _eventRepository = eventRepository;
         _logger = logger ?? new NullLogger();
     }
 
@@ -167,6 +179,21 @@ public class DummyRandomizerEngine : IRandomizerEngine
     public bool IsGoalCompleted(Goals goal)
     {
         return _progressionStorage.IsGoalCompleted(goal);
+    }
+
+    public Event GetBounty(Merchants merchant)
+    {
+        if (_bounties.TryGetValue(merchant, out string eventName))
+        {
+            return _eventRepository.Get(eventName);
+        }
+
+        throw new ArgumentException("Unknown merchant");
+    }
+
+    public bool IsBountyCompleted(Merchants merchant)
+    {
+        return _progressionStorage.IsEventCompleted(GetBounty(merchant));
     }
 
     public bool IsRandomized()

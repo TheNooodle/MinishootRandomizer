@@ -372,6 +372,16 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
         return _progressionStorage.IsGoalCompleted(goal);
     }
 
+    public Event GetBounty(Merchants merchant)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsBountyCompleted(Merchants merchant)
+    {
+        return _progressionStorage.IsEventCompleted(GetBounty(merchant));
+    }
+
     public bool IsRandomized()
     {
         return true;

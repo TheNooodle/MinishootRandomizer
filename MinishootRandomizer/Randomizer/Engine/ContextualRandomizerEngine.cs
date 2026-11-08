@@ -67,6 +67,16 @@ public class ContextualRandomizerEngine : IRandomizerEngine
         return GetEngine().IsGoalCompleted(goal);
     }
 
+    public Event GetBounty(Merchants merchant)
+    {
+        return GetEngine().GetBounty(merchant);
+    }
+
+    public bool IsBountyCompleted(Merchants merchant)
+    {
+        return GetEngine().IsBountyCompleted(merchant);
+    }
+
     public List<Location> GetRandomizedLocations()
     {
         return GetEngine().GetRandomizedLocations();
