@@ -48,6 +48,11 @@ public class GameEventDispatcher
     public delegate void RaceWonHandler(int raceIndex);
     public event RaceWonHandler RaceWon;
 
+    // BossBeaten means the player defeated a boss tracked in the game's WorldState by identifier
+    // (goal bosses and miniboses alike).
+    public delegate void BossBeatenHandler(string bossIdentifier);
+    public event BossBeatenHandler BossBeaten;
+
     public delegate void OnPlayerDeathHandler(string source);
     public event OnPlayerDeathHandler OnPlayerDeath;
 
@@ -114,6 +119,12 @@ public class GameEventDispatcher
     {
         _logger.LogDebug($"Dispatching RaceWon event with index: {raceIndex}");
         RaceWon?.Invoke(raceIndex);
+    }
+
+    public void DispatchBossBeaten(string bossIdentifier)
+    {
+        _logger.LogDebug($"Dispatching BossBeaten event with boss identifier: {bossIdentifier}");
+        BossBeaten?.Invoke(bossIdentifier);
     }
 
     public void DispatchOnPlayerDeath(string source)

@@ -71,6 +71,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             var goalListener = sp.Get<GoalListener>();
             gameEvents.ItemCollected += emoteListener.OnItemCollected;
             gameEvents.ItemCollected += goalListener.OnItemCollected;
+            gameEvents.BossBeaten += goalListener.OnBossBeaten;
         });
     }
     
@@ -361,6 +362,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.PlayerCurrencyChanged += logicStateProvider.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += logicStateProvider.OnEnteringGameLocation;
             gameEvents.ExitingEncounter += logicStateProvider.OnExitingEncounter;
+            gameEvents.BossBeaten += logicStateProvider.OnBossBeaten;
             randomizerEngine.GoalCompleted += logicStateProvider.OnGoalCompleted;
         });
 
@@ -389,6 +391,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.PlayerCurrencyChanged += regionLogicChecker.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += regionLogicChecker.OnEnteringGameLocation;
             gameEvents.ExitingEncounter += regionLogicChecker.OnExitingEncounter;
+            gameEvents.BossBeaten += regionLogicChecker.OnBossBeaten;
             randomizerEngine.GoalCompleted += regionLogicChecker.OnGoalCompleted;
         });
 
@@ -419,6 +422,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.PlayerCurrencyChanged += logicChecker.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += logicChecker.OnEnteringGameLocation;
             gameEvents.ExitingEncounter += logicChecker.OnExitingEncounter;
+            gameEvents.BossBeaten += logicChecker.OnBossBeaten;
             randomizerEngine.GoalCompleted += logicChecker.OnGoalCompleted;
         });
         

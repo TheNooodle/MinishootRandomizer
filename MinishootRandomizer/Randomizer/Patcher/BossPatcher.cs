@@ -1,21 +1,59 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace MinishootRandomizer;
 
 public class BossPatcher
 {
+    // Bosses tracked by the game's WorldState. Beating one dispatches a BossBeaten event,
+    // which listeners use to update goals and logic caches.
+    private Dictionary<string, IReadOnlyList<string>> _bossesPerLocation = new()
+    {
+        { "Cave", new List<string>
+            {
+                "Cave 328 Miniboss Blober T3 S3"
+            }
+        },
+        { "Dungeon5", new List<string>
+            {
+                "Dungeon5 167 Boss4 T3 S3",
+                "Dungeon5 066 Miniboss Darker T3 S3",
+                "Dungeon5 067 Miniboss Darker T3 S3"
+            }
+        },
+        { "Overworld", new List<string>
+            {
+                "Overworld 074 Miniboss Snaker T1 S3",
+                "Overworld 410 Miniboss Busher T1 S3",
+                "Overworld 414 Miniboss Sheller T3 S3"
+            }
+        },
+        { "Snow", new List<string>
+            {
+                "Snow 003 BossTrueLast T3 S3"
+            }
+        },
+        { "Temple1", new List<string>
+            {
+                "Temple1 075 Miniboss ScarabA T1 S3"
+            }
+        },
+        { "Temple2", new List<string>
+            {
+                "Temple2 169 Miniboss ScarabB T1 S3"
+            }
+        },
+        { "Temple3", new List<string>
+            {
+                "Temple3 095 Miniboss ScarabC T1 S3"
+            }
+        }
+    };
+    private Dictionary<string, IPatchAction> _patchActions = new();
+
     private readonly IRandomizerEngine _randomizerEngine;
     private readonly IObjectFinder _objectFinder;
     private readonly ILogger _logger = new NullLogger();
-
-    private Dictionary<string, BossPatcherData> _bossPatcherData = new()
-    {
-        { "Dungeon5", new BossPatcherData(Goals.Dungeon5, new ByName("Dungeon5 167 Boss4 T3 S3", typeof(Boss))) },
-        { "Snow", new BossPatcherData(Goals.Snow, new ByName("Snow 003 BossTrueLast T3 S3", typeof(Boss)))}
-    };
-    private Dictionary<string, IPatchAction> _patchActions = new();
 
     public BossPatcher(IRandomizerEngine randomizerEngine, IObjectFinder objectFinder, ILogger logger = null)
     {
@@ -31,11 +69,24 @@ public class BossPatcher
             return;
         }
 
-        if (!_patchActions.ContainsKey(locationName) && _bossPatcherData.TryGetValue(locationName, out BossPatcherData bossPatcherData))
+        if (!_bossesPerLocation.TryGetValue(locationName, out IReadOnlyList<string> bossIdentifiers))
         {
-            IPatchAction patchAction = PatchBoss(bossPatcherData, locationName);
-            _patchActions.Add(locationName, patchAction);
-            patchAction.Patch();
+            return;
+        }
+
+        foreach (string bossIdentifier in bossIdentifiers)
+        {
+            if (_patchActions.ContainsKey(bossIdentifier))
+            {
+                continue;
+            }
+
+            IPatchAction patchAction = PatchBoss(bossIdentifier, locationName);
+            if (patchAction != null)
+            {
+                _patchActions.Add(bossIdentifier, patchAction);
+                patchAction.Patch();
+            }
         }
     }
 
@@ -48,32 +99,30 @@ public class BossPatcher
         _patchActions.Clear();
     }
 
-    private IPatchAction PatchBoss(BossPatcherData bossPatcherData, string locationName)
+    private IPatchAction PatchBoss(string bossIdentifier, string locationName)
     {
-        CompositeAction compositeAction = new("BossPatcher for " + locationName);
-        GameObject bossObject = _objectFinder.FindObject(bossPatcherData.Selector);
+        GameObject bossObject;
+        try
+        {
+            bossObject = _objectFinder.FindObject(new ByName(bossIdentifier, typeof(Boss)));
+        }
+        catch (ObjectNotFoundException)
+        {
+            _logger.LogWarning($"Boss {bossIdentifier} not found in location {locationName}; skipping patch.");
+            return null;
+        }
+
+        CompositeAction compositeAction = new("BossPatcher for " + bossIdentifier);
 
         compositeAction.Add(new AddComponentAction<EventDestroyableComponent>(bossObject));
 
         AddComponentAction<RandomizerBossComponent> addComponentAction = new AddComponentAction<RandomizerBossComponent>(bossObject);
         addComponentAction.OnComponentAdded += (component) =>
         {
-            component.CorrespondingGoal = bossPatcherData.CorrespondingGoal;
+            component.BossIdentifier = bossIdentifier;
         };
         compositeAction.Add(addComponentAction);
 
         return new LoggableAction(compositeAction, _logger);
-    }
-}
-
-public class BossPatcherData
-{
-    public Goals CorrespondingGoal;
-    public ISelector Selector;
-
-    public BossPatcherData(Goals correspondingGoal, ISelector selector)
-    {
-        CorrespondingGoal = correspondingGoal;
-        Selector = selector;
     }
 }

@@ -64,6 +64,11 @@ public class CachedRegionLogicChecker : IRegionLogicChecker
         _cachePool.Clear();
     }
 
+    public void OnBossBeaten(string bossIdentifier)
+    {
+        _cachePool.Clear();
+    }
+
     public void OnExitingEncounter()
     {
         _cachePool.Clear();

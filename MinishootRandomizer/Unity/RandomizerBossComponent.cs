@@ -4,27 +4,26 @@ namespace MinishootRandomizer;
 
 public class RandomizerBossComponent : MonoBehaviour
 {
-    private IRandomizerEngine _randomizerEngine;
+    private GameEventDispatcher _gameEventDispatcher;
     private EventDestroyableComponent _eventDestroyableComponent;
 
-    public Goals CorrespondingGoal;
+    public string BossIdentifier;
 
     void Awake()
     {
-        _randomizerEngine = Plugin.ServiceContainer.Get<IRandomizerEngine>();
+        _gameEventDispatcher = Plugin.ServiceContainer.Get<GameEventDispatcher>();
         _eventDestroyableComponent = GetComponent<EventDestroyableComponent>();
 
-        _eventDestroyableComponent.Destroyed += HandleCompleteGoal;
+        _eventDestroyableComponent.Destroyed += HandleBossDestroyed;
     }
 
     void OnDestroy()
     {
-        _eventDestroyableComponent.Destroyed -= HandleCompleteGoal;
+        _eventDestroyableComponent.Destroyed -= HandleBossDestroyed;
     }
 
-    private void HandleCompleteGoal()
+    private void HandleBossDestroyed()
     {
-        // @TODO: refactor to use the GameEventDispatcher and the GoalListener, instead of replacing the component.
-        _randomizerEngine.CompleteGoal(CorrespondingGoal);
+        _gameEventDispatcher.DispatchBossBeaten(BossIdentifier);
     }
 }
