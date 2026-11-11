@@ -77,6 +77,9 @@ public class CoreLogicParser : ILogicParser
         Item spiritDash = _itemRepository.Get(Item.SpiritDash);
 
         Item blacksmith = _itemRepository.Get(Item.Blacksmith);
+        Item bushMerchant = _itemRepository.Get(Item.BushMerchant);
+        Item froggerMerchant = _itemRepository.Get(Item.FroggerMerchant);
+        Item jarMerchant = _itemRepository.Get(Item.JarMerchant);
         Item mercant = _itemRepository.Get(Item.TownMerchant);
         Item scarabCollector = _itemRepository.Get(Item.ScarabCollector);
         Item bard = _itemRepository.Get(Item.Bard);
@@ -126,6 +129,18 @@ public class CoreLogicParser : ILogicParser
             { "can_free_blacksmith", p => new LogicParsingResult(
                 p.State.HasItem(blacksmith),
                 new List<string>() {Item.Blacksmith}
+            )},
+            { "can_free_bush_merchant", p => new LogicParsingResult(
+                p.State.HasItem(bushMerchant),
+                new List<string>() {Item.BushMerchant}
+            )},
+            { "can_free_frogger_merchant", p => new LogicParsingResult(
+                p.State.HasItem(froggerMerchant),
+                new List<string>() {Item.FroggerMerchant}
+            )},
+            { "can_free_jar_merchant", p => new LogicParsingResult(
+                p.State.HasItem(jarMerchant),
+                new List<string>() {Item.JarMerchant}
             )},
             { "can_free_town_mercant", p => new LogicParsingResult(
                 p.State.HasItem(mercant),
@@ -199,6 +214,11 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
+            // Note : the AP implementation accepts the Small Keyring as an alternative to small
+            // keys (have_dungeon_keys). Here, obtaining a Small Keyring gives the player all the
+            // dungeon small keys directly (SmallKeyRingItem.Collect sets every
+            // ObtainedD#SmallKeyN flag), so the small key count alone is enough for logic
+            // resolution and the keyring does not need to be checked.
             { "have_d1_keys", p => new LogicParsingResult(
                 p.State.HasItem(d1SmallKey, p.Arg),
                 new List<string>() {Item.D1SmallKey}
@@ -219,6 +239,7 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
+            // See have_d1_keys for the keyring note.
             { "have_d2_keys", p => new LogicParsingResult(
                 p.State.HasItem(d2SmallKey, p.Arg),
                 new List<string>() {Item.D2SmallKey}
@@ -256,7 +277,7 @@ public class CoreLogicParser : ILogicParser
                 new List<string>() {Item.Scarab}
             )},
             { "can_buy_from_blacksmith", p => new LogicParsingResult(
-                CanBuyFrom(p, p.Arg),
+                CanBuyFrom(p, Merchants.Blacksmith, p.Arg),
                 new List<string>()
                 {
                     Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
@@ -264,7 +285,7 @@ public class CoreLogicParser : ILogicParser
                 }
             )},
             { "can_buy_from_bush_merchant", p => new LogicParsingResult(
-                CanBuyFrom(p, p.Arg),
+                CanBuyFrom(p, Merchants.BushMerchant, p.Arg),
                 new List<string>()
                 {
                     Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
@@ -272,7 +293,7 @@ public class CoreLogicParser : ILogicParser
                 }
             )},
             { "can_buy_from_frogger_merchant", p => new LogicParsingResult(
-                CanBuyFrom(p, p.Arg),
+                CanBuyFrom(p, Merchants.FroggerMerchant, p.Arg),
                 new List<string>()
                 {
                     Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
@@ -280,7 +301,7 @@ public class CoreLogicParser : ILogicParser
                 }
             )},
             { "can_buy_from_jar_merchant", p => new LogicParsingResult(
-                CanBuyFrom(p, p.Arg),
+                CanBuyFrom(p, Merchants.JarMerchant, p.Arg),
                 new List<string>()
                 {
                     Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
@@ -288,7 +309,7 @@ public class CoreLogicParser : ILogicParser
                 }
             )},
             { "can_buy_from_town_merchant", p => new LogicParsingResult(
-                CanBuyFrom(p, p.Arg),
+                CanBuyFrom(p, Merchants.TownMerchant, p.Arg),
                 new List<string>()
                 {
                     Item.ProgressiveCannon, Item.Dash, Item.ProgressiveDash, Item.Supershot,
@@ -315,6 +336,7 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
+            // See have_d1_keys for the keyring note.
             { "have_d3_keys", p => new LogicParsingResult(
                 p.State.HasItem(d3SmallKey, p.Arg),
                 new List<string>() {Item.D3SmallKey}
@@ -415,14 +437,19 @@ public class CoreLogicParser : ILogicParser
         throw new UnknownRuleException($"Unknown rule: {rule}");
     }
 
-    private bool CanBuyFrom(LogicParsingParameters parameters, int originalPrice)
+    private bool CanBuyFrom(LogicParsingParameters parameters, Merchants merchant, int originalPrice)
     {
         ShopModeSetting shopMode = parameters.State.GetSetting<ShopModeSetting>();
 
         switch (shopMode?.Value ?? ShopMode.Legacy)
         {
             case ShopMode.Bounties:
-                throw new NotImplementedException("CanBuyFrom logic for Bounties shop mode is not implemented yet.");
+                if (!parameters.State.TryGetMerchantBounty(merchant, out string bountyEvent))
+                {
+                    return false;
+                }
+
+                return parameters.State.IsEventCompleted(bountyEvent);
 
             case ShopMode.Wallet:
                 ShopCostModifier modifierSetting = parameters.State.GetSetting<ShopCostModifier>();

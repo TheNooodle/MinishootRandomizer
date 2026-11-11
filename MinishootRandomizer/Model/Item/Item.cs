@@ -22,6 +22,7 @@ abstract public class Item
     public const string Blacksmith = "Blacksmith";
     public const string BlueForestMap = "Blue Forest Map";
     public const string Boost = "Boost";
+    public const string BushMerchant = "Bush Merchant";
     public const string Compass = "Compass";
     public const string CrystalBullet = "Crystal Bullet";
     public const string D1BossKey = "Boss Key (Dungeon 1)";
@@ -49,6 +50,7 @@ abstract public class Item
     public const string FamilyChild = "Family Child";
     public const string FamilyParent1 = "Family Parent 1";
     public const string FamilyParent2 = "Family Parent 2";
+    public const string FroggerMerchant = "Frogger Merchant";
     public const string GoldenCrystalHeart = "Golden Crystal Heart";
     public const string GreenMap = "Green Map";
     public const string Healer = "Healer";
@@ -56,6 +58,7 @@ abstract public class Item
     public const string IdolOfProtection = "Idol of protection";
     public const string IdolOfSpirits = "Idol of spirits";
     public const string IdolOfTime = "Idol of time";
+    public const string JarMerchant = "Jar Merchant";
     public const string JunkyardMap = "Junkyard Map";
     public const string LuckyHeart = "Lucky Heart";
     public const string TownMerchant = "Town Merchant";

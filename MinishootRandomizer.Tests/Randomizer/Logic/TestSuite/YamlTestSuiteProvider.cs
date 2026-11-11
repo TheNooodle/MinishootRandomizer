@@ -29,12 +29,14 @@ public class YamlTestSuiteProvider : ITestSuiteProvider
         { "progressive_powers", typeof(ProgressivePowers) },
         { "dashless_gaps", typeof(DashlessGaps) },
         { "completion_goals", typeof(CompletionGoals) },
+        { "shop_mode", typeof(ShopModeSetting) },
     };
 
     private static readonly Dictionary<Type, Type> SettingTypeEnumMap = new()
     {
         { typeof(DashlessGaps), typeof(DashlessGapsValue) },
         { typeof(CompletionGoals), typeof(Goals) },
+        { typeof(ShopModeSetting), typeof(ShopMode) },
     };
 
     public YamlTestSuiteProvider(string yamlFilePath, IItemRepository itemRepository, ILocationRepository locationRepository, IRegionRepository regionRepository)

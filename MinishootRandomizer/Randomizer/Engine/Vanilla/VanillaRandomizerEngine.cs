@@ -25,9 +25,9 @@ public class VanillaRandomizerEngine : IRandomizerEngine
         throw new ArgumentException("GetBounty should not be called on VanillaRandomizerEngine.");
     }
 
-    public bool IsBountyCompleted(Merchants merchant)
+    public bool IsEventCompleted(Event eventToCheck)
     {
-        throw new ArgumentException("IsBountyCompleted should not be called on VanillaRandomizerEngine.");
+        throw new ArgumentException("IsEventCompleted should not be called on VanillaRandomizerEngine.");
     }
 
     public void Dispose()

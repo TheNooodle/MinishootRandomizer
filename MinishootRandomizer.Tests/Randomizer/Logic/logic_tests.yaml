@@ -181,3 +181,40 @@ test_cases:
       - location_accessibility:
           location_name: "Forest Grotto - After ramp"
           expected_accessibility: "in_logic"
+  - name: "Shops locked without their merchant freed (Wallet mode)"
+    override_settings:
+      shop_mode: 'Wallet'
+    add_items:
+      Surf: 1
+      Supershot: 1
+      Progressive Cannon: 1
+    tests:
+      - location_accessibility:
+          location_name: "Forest Shop - Item for sale 3"
+          expected_accessibility: "inaccessible"
+      - location_accessibility:
+          location_name: "Jar Shop - Item for sale 1"
+          expected_accessibility: "inaccessible"
+      - location_accessibility:
+          location_name: "Swamp Shop - Item for sale 1"
+          expected_accessibility: "inaccessible"
+  - name: "Shops unlocked with their merchant freed (Wallet mode)"
+    override_settings:
+      shop_mode: 'Wallet'
+    add_items:
+      Surf: 1
+      Supershot: 1
+      Progressive Cannon: 1
+      Bush Merchant: 1
+      Frogger Merchant: 1
+      Jar Merchant: 1
+    tests:
+      - location_accessibility:
+          location_name: "Forest Shop - Item for sale 3"
+          expected_accessibility: "in_logic"
+      - location_accessibility:
+          location_name: "Jar Shop - Item for sale 1"
+          expected_accessibility: "in_logic"
+      - location_accessibility:
+          location_name: "Swamp Shop - Item for sale 1"
+          expected_accessibility: "in_logic"

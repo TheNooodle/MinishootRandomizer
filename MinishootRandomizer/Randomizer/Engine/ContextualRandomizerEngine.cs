@@ -72,9 +72,9 @@ public class ContextualRandomizerEngine : IRandomizerEngine
         return GetEngine().GetBounty(merchant);
     }
 
-    public bool IsBountyCompleted(Merchants merchant)
+    public bool IsEventCompleted(Event eventToCheck)
     {
-        return GetEngine().IsBountyCompleted(merchant);
+        return GetEngine().IsEventCompleted(eventToCheck);
     }
 
     public List<Location> GetRandomizedLocations()

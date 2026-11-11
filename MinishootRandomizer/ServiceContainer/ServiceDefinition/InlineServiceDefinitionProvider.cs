@@ -341,7 +341,8 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         
         AddSingleton<LocalLogicStateProvider>(sp => new LocalLogicStateProvider(
             sp.Get<IItemRepository>(),
-            sp.Get<IRandomizerEngine>()
+            sp.Get<IRandomizerEngine>(),
+            sp.Get<ILogger>()
         ));
 
         AddSingleton<CachedLogicStateProvider>(sp => new CachedLogicStateProvider(
@@ -359,6 +360,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.NpcFreed += logicStateProvider.OnNpcFreed;
             gameEvents.PlayerCurrencyChanged += logicStateProvider.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += logicStateProvider.OnEnteringGameLocation;
+            gameEvents.ExitingEncounter += logicStateProvider.OnExitingEncounter;
             randomizerEngine.GoalCompleted += logicStateProvider.OnGoalCompleted;
         });
 
@@ -386,6 +388,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.NpcFreed += regionLogicChecker.OnNpcFreed;
             gameEvents.PlayerCurrencyChanged += regionLogicChecker.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += regionLogicChecker.OnEnteringGameLocation;
+            gameEvents.ExitingEncounter += regionLogicChecker.OnExitingEncounter;
             randomizerEngine.GoalCompleted += regionLogicChecker.OnGoalCompleted;
         });
 
@@ -401,7 +404,8 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         AddSingleton<CachedLocationLogicChecker>(sp => new CachedLocationLogicChecker(
             sp.Get<CoreLocationLogicChecker>(),
             sp.Get<IMessageDispatcher>(),
-            sp.Get<ILogicStateProvider>()
+            sp.Get<ILogicStateProvider>(),
+            sp.Get<ILogger>()
         ));
         
         AddPostBuildAction(sp => {
@@ -414,6 +418,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.NpcFreed += logicChecker.OnNpcFreed;
             gameEvents.PlayerCurrencyChanged += logicChecker.OnPlayerCurrencyChanged;
             gameEvents.EnteringGameLocation += logicChecker.OnEnteringGameLocation;
+            gameEvents.ExitingEncounter += logicChecker.OnExitingEncounter;
             randomizerEngine.GoalCompleted += logicChecker.OnGoalCompleted;
         });
         

@@ -47,6 +47,11 @@ public class CachedLogicStateProvider : ILogicStateProvider
         _cachePool.Clear();
     }
 
+    public void OnExitingEncounter()
+    {
+        _cachePool.Clear();
+    }
+
     public void OnExitingGame()
     {
         _cachePool.Clear();

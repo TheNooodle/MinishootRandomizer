@@ -184,10 +184,11 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
             if (IsBountyMode)
             {
                 amount = 0;
-                if (!_randomizerEngine.IsBountyCompleted(Merchants.Value))
+                Event bounty = _randomizerEngine.GetBounty(Merchants.Value);
+                if (!_randomizerEngine.IsEventCompleted(bounty))
                 {
                     icon = _spriteProvider.GetSprite("Medal").Sprite;
-                    desc = _randomizerEngine.GetBounty(Merchants.Value).Description;
+                    desc = bounty.Description;
                 }
             }
             _dialog.Pop(transform.position, ItemType, Interaction.Trade, title, desc, icon, amount, _currentSlot.Currency, false, _dialogOffset);
@@ -220,7 +221,8 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         bool isItemSelected = _currentSlot != null;
         if (IsBountyMode)
         {
-            if (isItemSelected && _randomizerEngine.IsBountyCompleted(Merchants.Value))
+            Event bounty = _randomizerEngine.GetBounty(Merchants.Value);
+            if (isItemSelected && _randomizerEngine.IsEventCompleted(bounty))
             {
                 CollectCurrentSlot();
                 Fx.PickupBuy();

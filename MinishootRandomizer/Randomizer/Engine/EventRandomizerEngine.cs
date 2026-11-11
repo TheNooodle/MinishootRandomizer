@@ -65,9 +65,9 @@ public class EventRandomizerEngine : IRandomizerEngine
         return _innerEngine.GetBounty(merchant);
     }
 
-    public bool IsBountyCompleted(Merchants merchant)
+    public bool IsEventCompleted(Event eventToCheck)
     {
-        return _innerEngine.IsBountyCompleted(merchant);
+        return _innerEngine.IsEventCompleted(eventToCheck);
     }
 
     public bool IsRandomized()

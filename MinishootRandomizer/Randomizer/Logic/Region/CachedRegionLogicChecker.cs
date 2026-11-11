@@ -63,4 +63,9 @@ public class CachedRegionLogicChecker : IRegionLogicChecker
     {
         _cachePool.Clear();
     }
+
+    public void OnExitingEncounter()
+    {
+        _cachePool.Clear();
+    }
 }

@@ -1,3 +1,5 @@
+using System;
+
 namespace MinishootRandomizer;
 
 public class CachedLocationLogicChecker : ILocationLogicChecker
@@ -5,6 +7,8 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
     private readonly ILocationLogicChecker _innerChecker;
     private readonly ILogicStateProvider _logicStateProvider; // used when refreshing the cache with events.
     private readonly IMessageDispatcher _messageDispatcher;
+    private readonly ILogger _logger;
+
 
     private LocationAccessibilitySet _cachedAccessibilitySet = new LocationAccessibilitySet();
 
@@ -16,11 +20,12 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
     // isInitialized means that the cache has been initialized at least once.
     private bool _isInitialized = false;
 
-    public CachedLocationLogicChecker(ILocationLogicChecker innerChecker, IMessageDispatcher messageDispatcher, ILogicStateProvider logicStateProvider)
+    public CachedLocationLogicChecker(ILocationLogicChecker innerChecker, IMessageDispatcher messageDispatcher, ILogicStateProvider logicStateProvider, ILogger logger)
     {
         _innerChecker = innerChecker;
         _messageDispatcher = messageDispatcher;
         _logicStateProvider = logicStateProvider;
+        _logger = logger;
     }
 
     public LocationAccessibilitySet CheckAllLocationsLogic(LogicState logicState)
@@ -86,6 +91,11 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
         InvalidateCache();
     }
 
+    public void OnExitingEncounter()
+    {
+        InvalidateCache();
+    }
+
     private void InvalidateCache(LogicState logicState = null)
     {
         // If the cache is already stale, we don't need to do anything, as a refresh task is already scheduled.
@@ -117,8 +127,9 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
             _isStale = false;
             _isRefreshInProgress = false;
         }
-        catch
+        catch(Exception e)
         {
+            _logger.LogWarning($"Error refreshing location logic checker cache : {e.Message}");
             _isRefreshInProgress = false;
             _isStale = false;
             throw;

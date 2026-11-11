@@ -2,20 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using CsvHelper;
 
 namespace MinishootRandomizer;
 
 public class CsvItemRepository : IItemRepository
 {
-    private static readonly string[] _ignoredItemNames =
-    {
-        "Bush Merchant",
-        "Jar Merchant",
-        "Frogger Merchant"
-    };
-
     private readonly IItemFactory _itemFactory;
     private readonly string _csvPath;
     private readonly ILogger _logger;
@@ -65,11 +57,6 @@ public class CsvItemRepository : IItemRepository
         while (csv.Read())
         {
             string itemName = csv.GetField("Name");
-            if (_ignoredItemNames.Contains(itemName))
-            {
-                _logger.LogInfo($"Skipping item '{itemName}'");
-                continue;
-            }
 
             Item item = _itemFactory.CreateItem(
                 itemName,

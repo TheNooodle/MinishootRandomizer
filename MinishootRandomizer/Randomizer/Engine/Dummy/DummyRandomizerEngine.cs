@@ -191,9 +191,9 @@ public class DummyRandomizerEngine : IRandomizerEngine
         throw new ArgumentException("Unknown merchant");
     }
 
-    public bool IsBountyCompleted(Merchants merchant)
+    public bool IsEventCompleted(Event eventToCheck)
     {
-        return _progressionStorage.IsEventCompleted(GetBounty(merchant));
+        return _progressionStorage.IsEventCompleted(eventToCheck);
     }
 
     public bool IsRandomized()

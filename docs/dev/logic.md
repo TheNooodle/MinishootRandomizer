@@ -42,18 +42,22 @@ ILogicStateProvider -> LogicState
 
 `LocalLogicStateProvider` creates a state by querying every item from `IItemRepository` and calling `Item.GetOwnedQuantity()`. It then copies settings from `IRandomizerEngine` into the state.
 
-`CachedLogicStateProvider` caches the result and clears it when relevant events occur, including item collection, NPC freeing and such. It speeds up logic processing to ensure gameplay is unaffected.
+`CachedLogicStateProvider` caches the result and clears it when relevant events occur, including item collection, NPC freeing and encounter completion (which may complete a bounty event). It speeds up logic processing to ensure gameplay is unaffected.
 
 ## LogicState
 
 `LogicState` stores:
 
 - item quantities, keyed by item identifier;
-- settings, keyed by their concrete setting type.
+- settings, keyed by their concrete setting type;
+- completed events (by event name), used by the "Bounties" shop mode;
+- the merchant to bounty event mapping (populated only when the "Bounties" shop mode is active).
 
 `HasItem(item)` checks for at least one copy. `HasItem(item, count)` checks a minimum quantity. `SetItemCount()` replaces a count, while `AddItemCount()` increments it.
 
 `SetSetting()` replaces an existing setting of the same type. A missing setting returns the default value for its type, so rules should account for optional settings when they need a fallback.
+
+`IsEventCompleted(name)` and `TryGetMerchantBounty(merchant)` expose the event data to the parser, so rules never depend on the randomizer engine directly. `LocalLogicStateProvider` fills these through `IRandomizerEngine.GetBounty()` and `IRandomizerEngine.IsEventCompleted()` when the "Bounties" shop mode is enabled. Merchants with no known bounty are treated as locked.
 
 ## Rule syntax
 
@@ -148,14 +152,14 @@ Dash requirements (gaps, springboards, spirit races and compound rules) accept P
 
 | Rule | Behavior |
 | --- | --- |
-| `have_d1_keys(n)` | Requires at least `n` Dungeon 1 small keys. |
+| `have_d1_keys(n)` | Requires at least `n` Dungeon 1 small keys. (Unlike the AP implementation, the Small Keyring is not checked: collecting it directly grants all the dungeon small keys, so the small key count is enough.) |
 | `have_d1_boss_key` | Requires the Dungeon 1 boss key. |
-| `have_d2_keys(n)` | Requires at least `n` Dungeon 2 small keys. |
+| `have_d2_keys(n)` | Requires at least `n` Dungeon 2 small keys (see `have_d1_keys` for the keyring note). |
 | `have_d2_boss_key` | Requires the Dungeon 2 boss key. |
-| `have_d3_keys(n)` | Requires at least `n` Dungeon 3 small keys. |
+| `have_d3_keys(n)` | Requires at least `n` Dungeon 3 small keys (see `have_d1_keys` for the keyring note). |
 | `have_d3_boss_key` | Requires the Dungeon 3 boss key. |
 | `can_buy_from_scarab_collector_1` through `_6` | Requires `index * scarab_items_cost` Scarabs, where the setting defaults to 3. |
-| `can_buy_from_blacksmith(n)` | Wallet shop mode: requires enough Progressive Wallet for the `n` super crystals price. Legacy shop mode: falls back to `can_obtain_super_crystals`. |
+| `can_buy_from_blacksmith(n)` | Bounties shop mode: requires the merchant's bounty event to be completed (from the logic state). Wallet shop mode: requires enough Progressive Wallet for the `n` super crystals price. Legacy shop mode: falls back to `can_obtain_super_crystals`. |
 | `can_buy_from_bush_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Forest Shop merchant. |
 | `can_buy_from_frogger_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Swamp Shop merchant. |
 | `can_buy_from_jar_merchant(n)` | Same behavior as `can_buy_from_blacksmith`, for the Jar Shop merchant. |
