@@ -56,7 +56,7 @@ public class LocationMarker : AbstractMarker
 
     public override int GetSortIndex()
     {
-        return 0;
+        return 1;
     }
 
     public override float GetAnimationAmplitude()

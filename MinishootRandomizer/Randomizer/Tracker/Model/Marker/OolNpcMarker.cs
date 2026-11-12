@@ -20,7 +20,7 @@ public class OolNpcMarker : NpcMarker
 
     public override int GetSortIndex()
     {
-        return 11;
+        return 12;
     }
 
     public override float GetAnimationAmplitude()

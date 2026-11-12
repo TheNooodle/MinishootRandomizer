@@ -30,6 +30,16 @@ public class VanillaRandomizerEngine : IRandomizerEngine
         throw new ArgumentException("IsEventCompleted should not be called on VanillaRandomizerEngine.");
     }
 
+    public void MemorizeEvent(Event bounty)
+    {
+        throw new ArgumentException("MemorizeEvent should not be called on VanillaRandomizerEngine.");
+    }
+
+    public bool IsEventKnown(Event bounty)
+    {
+        throw new ArgumentException("IsEventKnown should not be called on VanillaRandomizerEngine.");
+    }
+
     public void Dispose()
     {
         // no-op

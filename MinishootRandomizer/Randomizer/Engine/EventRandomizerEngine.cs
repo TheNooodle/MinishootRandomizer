@@ -70,6 +70,16 @@ public class EventRandomizerEngine : IRandomizerEngine
         return _innerEngine.IsEventCompleted(eventToCheck);
     }
 
+    public void MemorizeEvent(Event bounty)
+    {
+        _innerEngine.MemorizeEvent(bounty);
+    }
+
+    public bool IsEventKnown(Event bounty)
+    {
+        return _innerEngine.IsEventKnown(bounty);
+    }
+
     public bool IsRandomized()
     {
         return _innerEngine.IsRandomized();

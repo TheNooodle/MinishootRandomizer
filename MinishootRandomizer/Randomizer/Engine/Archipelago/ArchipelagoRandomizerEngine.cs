@@ -382,6 +382,16 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
         return _progressionStorage.IsEventCompleted(eventToCheck);
     }
 
+    public void MemorizeEvent(Event bounty)
+    {
+        _progressionStorage.MemorizeEvent(bounty);
+    }
+
+    public bool IsEventKnown(Event bounty)
+    {
+        return _progressionStorage.IsEventKnown(bounty);
+    }
+
     public bool IsRandomized()
     {
         return true;

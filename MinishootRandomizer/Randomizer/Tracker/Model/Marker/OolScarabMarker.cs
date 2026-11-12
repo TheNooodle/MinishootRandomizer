@@ -11,7 +11,7 @@ public class OolScarabMarker : ScarabMarker
 
     public override int GetSortIndex()
     {
-        return 12;
+        return 13;
     }
 
     public override MarkerSpriteInfo GetSpriteInfo()

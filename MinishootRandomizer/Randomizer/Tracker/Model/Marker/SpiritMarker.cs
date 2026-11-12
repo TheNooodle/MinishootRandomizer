@@ -35,7 +35,7 @@ public class SpiritMarker : AbstractMarker
 
     public override int GetSortIndex()
     {
-        return 3;
+        return 4;
     }
 
     public override MarkerSpriteInfo GetSpriteInfo()

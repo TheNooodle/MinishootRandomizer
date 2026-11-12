@@ -45,7 +45,7 @@ public class NpcMarker : AbstractMarker
 
     public override int GetSortIndex()
     {
-        return 1;
+        return 2;
     }
 
     public override float GetAnimationAmplitude()

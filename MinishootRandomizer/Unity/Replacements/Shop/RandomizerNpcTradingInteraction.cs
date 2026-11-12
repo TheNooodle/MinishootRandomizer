@@ -185,6 +185,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
             {
                 amount = 0;
                 Event bounty = _randomizerEngine.GetBounty(Merchants.Value);
+                _randomizerEngine.MemorizeEvent(bounty);
                 if (!_randomizerEngine.IsEventCompleted(bounty))
                 {
                     icon = _spriteProvider.GetSprite("Medal").Sprite;

@@ -126,7 +126,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     npcMarkerData: new NpcMarkerData(
                         "Abyss Tower - Top of tower", NpcIds.Familly2.Str()
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData("Abyss Tower cleared")
                 ),
                 new MarkerData(new List<string> {
                     "Beach - Coast Hidden by plants",
@@ -154,11 +155,15 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                         { "OverworldScarabPickup6", "Beach - Coconut pile" },
                     })
                 ),
-                new MarkerData(new List<string> {
-                    "Beach - East Island",
-                }, new List<Tuple<float, float>> {
-                    new Tuple<float, float>(7.09f, -1.10f),
-                }),
+                new MarkerData(
+                    locationNames: new List<string> {
+                        "Beach - East Island",
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(7.09f, -1.10f),
+                    },
+                    eventMarkerData: new EventMarkerData("Beach boss beaten")
+                ),
                 new MarkerData(new List<string> {
                     "Beach - Protected item",
                 }, new List<Tuple<float, float>> {
@@ -243,7 +248,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "Temple1ScarabPickup0", "Crystal Grove Temple - West pot" },
-                    })
+                    }),
+                    eventMarkerData: new EventMarkerData("Crystal Grove Temple boss beaten")
                 ),
                 new MarkerData(
                     markerName: "Crystal Grove Tower",
@@ -255,7 +261,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     npcMarkerData: new NpcMarkerData(
                         "Crystal Grove Tower - Top of tower", NpcIds.ScarabCollector.Str()
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData("Crystal Grove Tower cleared")
                 ),
                 new MarkerData(new List<string> {
                     "Desert - North east platforms",
@@ -309,7 +316,18 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "Temple2ScarabPickup0", "Desert Temple - North East pot" },
-                    })
+                    }),
+                    eventMarkerData: new EventMarkerData("Desert Temple boss beaten")
+                ),
+                new MarkerData(
+                    markerName: "Desert Boss",
+                    locationNames: new List<string> {
+                        // nothing
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(-5.02f, 0.98f),
+                    },
+                    eventMarkerData: new EventMarkerData("Desert boss beaten")
                 ),
                 new MarkerData(
                     markerName: "Dungeon 1",
@@ -421,12 +439,16 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                         "Dungeon 5 boss beaten", Goals.Dungeon5
                     )
                 ),
-                new MarkerData(new List<string> {
-                    "Dungeon 5 - Central Item",
-                }, new List<Tuple<float, float>> {
-                    new Tuple<float, float>(1.69f, 7.10f),
-                    new Tuple<float, float>(-1.12f, 7.13f),
-                }),
+                new MarkerData(
+                    locationNames: new List<string> {
+                        "Dungeon 5 - Central Item",
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(1.69f, 7.10f),
+                        new Tuple<float, float>(-1.12f, 7.13f),
+                    },
+                    eventMarkerData: new EventMarkerData("Dungeon 5 dark spirits beaten")
+                ),
                 new MarkerData(
                     markerName: "Family House Cave",
                     locationNames: new List<string> {
@@ -443,11 +465,15 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                         new Tuple<float, float>(-3.77f, -0.44f),
                     }
                 ),
-                new MarkerData(new List<string> {
-                    "Forest - Boss Reward",
-                }, new List<Tuple<float, float>> {
-                    new Tuple<float, float>(1.46f, -4.21f),
-                }),
+                new MarkerData(
+                    locationNames: new List<string> {
+                        "Forest - Boss Reward",
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(1.46f, -4.21f),
+                    },
+                    eventMarkerData: new EventMarkerData("Forest boss beaten")
+                ),
                 new MarkerData(new List<string> {
                     "Forest - Bush behind tree",
                 }, new List<Tuple<float, float>> {
@@ -723,7 +749,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "CaveScarabPickup0", "Sewers - South pot room" },
                         { "CaveScarabPickup1", "Sewers - North pot room" },
-                    })
+                    }),
+                    eventMarkerData: new EventMarkerData("Sewers boss beaten")
                 ),
                 new MarkerData(
                     markerName: "Snow",
@@ -838,7 +865,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "Temple3ScarabPickup0", "Sunken Temple - Under the lilypad" },
-                    })
+                    }),
+                    eventMarkerData: new EventMarkerData("Sunken Temple boss beaten")
                 ),
                 new MarkerData(new List<string> {
                     "Swamp - Blocked tunnel",
@@ -914,7 +942,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     npcMarkerData: new NpcMarkerData(
                         "Swamp Tower - Top of tower", NpcIds.Familly3.Str()
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData("Swamp Tower cleared")
                 ),
                 new MarkerData(
                     markerName: "Town",
@@ -1314,6 +1343,16 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                         { "Temple1ScarabPickup0", "Crystal Grove Temple - West pot" },
                     })
                 ),
+                new MarkerData(
+                    markerName: "CrystalGroveTempleBoss",
+                    locationNames: new List<string> {
+                        // nothing
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(-1.07f, -0.19f),
+                    },
+                    eventMarkerData: new EventMarkerData("Crystal Grove Temple boss beaten")
+                ),
             }
         ),
         new TrackerMap(
@@ -1440,6 +1479,16 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "Temple2ScarabPickup0", "Desert Temple - North East pot" },
                     })
+                ),
+                new MarkerData(
+                    markerName: "DesertTempleBoss",
+                    locationNames: new List<string> {
+                        // nothing
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(-1.06f, 2.82f),
+                    },
+                    eventMarkerData: new EventMarkerData("Desert Temple boss beaten")
                 ),
             }
         ),
@@ -1618,6 +1667,16 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                         { "CaveScarabPickup1", "Sewers - North pot room" },
                     })
                 ),
+                new MarkerData(
+                    markerName: "SewersBoss",
+                    locationNames: new List<string> {
+                        // nothing
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(1.12f, 3.38f),
+                    },
+                    eventMarkerData: new EventMarkerData("Sewers boss beaten")
+                ),
             }
         ),
         new TrackerMap(
@@ -1662,6 +1721,16 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     scarabMarkerData: new ScarabMarkerData(new Dictionary<string, string> {
                         { "Temple3ScarabPickup0", "Sunken Temple - Under the lilypad" },
                     })
+                ),
+                new MarkerData(
+                    markerName: "SunkenTempleBoss",
+                    locationNames: new List<string> {
+                        // nothing
+                    },
+                    coordinates: new List<Tuple<float, float>> {
+                        new Tuple<float, float>(0.12f, 2.36f),
+                    },
+                    eventMarkerData: new EventMarkerData("Sunken Temple boss beaten")
                 ),
             }
         ),

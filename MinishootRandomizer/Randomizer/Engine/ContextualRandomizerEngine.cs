@@ -77,6 +77,16 @@ public class ContextualRandomizerEngine : IRandomizerEngine
         return GetEngine().IsEventCompleted(eventToCheck);
     }
 
+    public void MemorizeEvent(Event bounty)
+    {
+        GetEngine().MemorizeEvent(bounty);
+    }
+
+    public bool IsEventKnown(Event bounty)
+    {
+        return GetEngine().IsEventKnown(bounty);
+    }
+
     public List<Location> GetRandomizedLocations()
     {
         return GetEngine().GetRandomizedLocations();

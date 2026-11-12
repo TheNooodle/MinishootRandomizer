@@ -12,6 +12,7 @@ public class MarkerData
     private readonly ScarabMarkerData _scarabMarkerData = null;
     private readonly SpiritMarkerData _spiritMarkerData = null;
     private readonly ObjectiveMarkerData _objectiveMarkerData = null;
+    private readonly EventMarkerData _eventMarkerData = null;
 
     public List<string> LocationNames => _locationNames;
     public List<Tuple<float, float>> Coordinates => _coordinates;
@@ -20,6 +21,7 @@ public class MarkerData
     public ScarabMarkerData ScarabMarkerData => _scarabMarkerData;
     public SpiritMarkerData SpiritMarkerData => _spiritMarkerData;
     public ObjectiveMarkerData ObjectiveMarkerData => _objectiveMarkerData;
+    public EventMarkerData EventMarkerData => _eventMarkerData;
 
     public MarkerData(
         List<string> locationNames,
@@ -28,7 +30,8 @@ public class MarkerData
         NpcMarkerData npcMarkerData = null,
         ScarabMarkerData scarabMarkerData = null,
         SpiritMarkerData spiritMarkerData = null,
-        ObjectiveMarkerData objectiveMarkerData = null
+        ObjectiveMarkerData objectiveMarkerData = null,
+        EventMarkerData eventMarkerData = null
     ) {
         _locationNames = locationNames;
         _coordinates = coordinates;
@@ -37,6 +40,7 @@ public class MarkerData
         _scarabMarkerData = scarabMarkerData;
         _spiritMarkerData = spiritMarkerData;
         _objectiveMarkerData = objectiveMarkerData;
+        _eventMarkerData = eventMarkerData;
     }
 
     public override string ToString()

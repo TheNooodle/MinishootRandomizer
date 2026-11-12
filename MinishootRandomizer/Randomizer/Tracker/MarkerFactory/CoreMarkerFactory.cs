@@ -75,6 +75,7 @@ public class CoreMarkerFactory : IMarkerFactory
         ScarabMarkerData scarabMarkerData = markerData.ScarabMarkerData;
         SpiritMarkerData spiritMarkerData = markerData.SpiritMarkerData;
         ObjectiveMarkerData objectiveMarkerData = markerData.ObjectiveMarkerData;
+        EventMarkerData eventMarkerData = markerData.EventMarkerData;
 
         List<GameObject> markers = new List<GameObject>();
         for (int i = 0; i < markerData.Coordinates.Count; i++)
@@ -191,6 +192,15 @@ public class CoreMarkerFactory : IMarkerFactory
                         markerComponent.AddMarker(oolObjectiveMarker);
                     }
                 }
+            }
+
+            if (eventMarkerData != null)
+            {
+                Event markerEvent = _eventRepository.Get(eventMarkerData.EventIdentifier);
+                EventMarker eventMarker = new EventMarker(markerEvent);
+                OolEventMarker oolEventMarker = new OolEventMarker(markerEvent);
+                markerComponent.AddMarker(eventMarker);
+                markerComponent.AddMarker(oolEventMarker);
             }
 
             markerObject.SetActive(true);

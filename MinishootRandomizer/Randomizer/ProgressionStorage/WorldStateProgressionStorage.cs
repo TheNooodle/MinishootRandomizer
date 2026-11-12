@@ -60,4 +60,14 @@ public class WorldStateProgressionStorage : IProgressionStorage
             _ => throw new ArgumentException($"Unknown {eventName} event to check completion!")
         };
     }
+
+    public void MemorizeEvent(Event eventToMemorize)
+    {
+        WorldState.Set($"KnownEvent {eventToMemorize.Identifier}", true);
+    }
+
+    public bool IsEventKnown(Event eventToCheck)
+    {
+        return WorldState.Get($"KnownEvent {eventToCheck.Identifier}");
+    }
 }

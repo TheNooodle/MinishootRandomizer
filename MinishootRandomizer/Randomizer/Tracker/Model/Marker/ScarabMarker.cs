@@ -50,7 +50,7 @@ public class ScarabMarker : AbstractMarker
 
     public override int GetSortIndex()
     {
-        return 2;
+        return 3;
     }
 
     public override MarkerSpriteInfo GetSpriteInfo()

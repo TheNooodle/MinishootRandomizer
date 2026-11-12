@@ -21,7 +21,7 @@ public class OolLocationMarker : LocationMarker
 
     public override int GetSortIndex()
     {
-        return 10;
+        return 11;
     }
 
     public override float GetAnimationAmplitude()

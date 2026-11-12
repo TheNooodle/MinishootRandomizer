@@ -196,6 +196,17 @@ public class DummyRandomizerEngine : IRandomizerEngine
         return _progressionStorage.IsEventCompleted(eventToCheck);
     }
 
+    public void MemorizeEvent(Event bounty)
+    {
+        _progressionStorage.MemorizeEvent(bounty);
+    }
+
+    public bool IsEventKnown(Event bounty)
+    {
+        return true;
+        // return _progressionStorage.IsEventKnown(bounty);
+    }
+
     public bool IsRandomized()
     {
         return _initialized;

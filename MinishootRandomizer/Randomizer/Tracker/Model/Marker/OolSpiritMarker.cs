@@ -10,7 +10,7 @@ public class OolSpiritMarker : SpiritMarker
 
     public override int GetSortIndex()
     {
-        return 13;
+        return 14;
     }
 
     public override MarkerSpriteInfo GetSpriteInfo()
