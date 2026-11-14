@@ -2,6 +2,20 @@ namespace MinishootRandomizer;
 
 public class Event
 {
+    public const string AbyssTowerCleared = "Abyss Tower cleared";
+    public const string BeachBossBeaten = "Beach boss beaten";
+    public const string CrystalGroveTempleBossBeaten = "Crystal Grove Temple boss beaten";
+    public const string CrystalGroveTowerCleared = "Crystal Grove Tower cleared";
+    public const string DesertBossBeaten = "Desert boss beaten";
+    public const string DesertTempleBossBeaten = "Desert Temple boss beaten";
+    public const string Dungeon5BossBeaten = "Dungeon 5 boss beaten";
+    public const string Dungeon5DarkSpiritsBeaten = "Dungeon 5 dark spirits beaten";
+    public const string ForestBossBeaten = "Forest boss beaten";
+    public const string SewersBossBeaten = "Sewers boss beaten";
+    public const string SunkenTempleBossBeaten = "Sunken Temple boss beaten";
+    public const string SwampTowerCleared = "Swamp Tower cleared";
+    public const string UnchosenBeatenAtSnow = "Unchosen beaten at Snow";
+
     private readonly string _identifier;
     private readonly string _description;
     private readonly string _region;

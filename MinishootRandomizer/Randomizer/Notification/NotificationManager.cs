@@ -48,6 +48,19 @@ public class NotificationManager : INotificationManager
         );
     }
 
+    public void OnEventCompleted(Event eventCompleted)
+    {
+        NotificationHUDViewComponent notificationComponent = GetNotificationComponent();
+
+        _messageDispatcher.Dispatch(
+            new ShowEventNotificationMessage(notificationComponent, eventCompleted),
+            new List<IStamp> {
+                new MustBeInGameStamp(),
+                new IsNotificationComponentBusy(notificationComponent)
+            }
+        );
+    }
+
     public void OnExitingGame()
     {
         _notificationHUDViewComponent = null;

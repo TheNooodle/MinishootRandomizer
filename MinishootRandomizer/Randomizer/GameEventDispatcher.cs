@@ -36,7 +36,8 @@ public class GameEventDispatcher
     public event EnteringEncounterHandler EnteringEncounter;
 
     // Exiting an encounter means the player has defeated all waves of enemies or died in battle.
-    public delegate void ExitingEncounterHandler();
+    // The encounter name is the Unity name of the EncounterClose component's game object (e.g. "Temple1EncounterClose5").
+    public delegate void ExitingEncounterHandler(string encounterName);
     public event ExitingEncounterHandler ExitingEncounter;
 
     // An item has been collected, whether it was by the player themselves or received remotely.
@@ -103,10 +104,10 @@ public class GameEventDispatcher
         EnteringEncounter?.Invoke();
     }
 
-    public void DispatchExitingEncounter()
+    public void DispatchExitingEncounter(string encounterName)
     {
-        _logger.LogDebug("Dispatching ExitingEncounter event");
-        ExitingEncounter?.Invoke();
+        _logger.LogDebug($"Dispatching ExitingEncounter event with encounter name: {encounterName}");
+        ExitingEncounter?.Invoke(encounterName);
     }
 
     public void DispatchItemCollected(Item item)

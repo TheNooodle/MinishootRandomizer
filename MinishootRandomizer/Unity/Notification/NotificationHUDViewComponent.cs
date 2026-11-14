@@ -94,6 +94,16 @@ public class NotificationHUDViewComponent : MonoBehaviour
         _fadingAnimation.BeginFadeIn();
     }
 
+    public void NotifyEventCompletion(Event eventCompleted)
+    {
+        _text.SetText(eventCompleted.Identifier);
+        SpriteData spriteData = _spriteProvider.GetSprite("Medal");
+        _image.sprite = spriteData.Sprite;
+
+        AdjustSize();
+        _fadingAnimation.BeginFadeIn();
+    }
+
     public bool IsBusy()
     {
         return _fadingAnimation.IsAnimating;

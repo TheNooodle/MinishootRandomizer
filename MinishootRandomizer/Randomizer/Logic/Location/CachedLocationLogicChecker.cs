@@ -96,7 +96,7 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
         InvalidateCache();
     }
 
-    public void OnExitingEncounter()
+    public void OnExitingEncounter(string encounterName)
     {
         InvalidateCache();
     }

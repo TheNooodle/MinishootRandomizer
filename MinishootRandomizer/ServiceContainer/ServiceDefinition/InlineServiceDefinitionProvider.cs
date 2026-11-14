@@ -62,6 +62,12 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         AddSingleton<GoalListener>(sp => new GoalListener(
             sp.Get<IRandomizerEngine>()
         ));
+        AddSingleton<EventListener>(sp => new EventListener(
+            sp.Get<IEventRepository>(),
+            sp.Get<IRandomizerEngine>(),
+            sp.Get<INotificationManager>(),
+            sp.Get<ILogger>()
+        ));
 
         AddPostBuildAction(sp =>
         {
@@ -69,9 +75,12 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             var gameEvents = sp.Get<GameEventDispatcher>();
             var emoteListener = sp.Get<EmoteListener>();
             var goalListener = sp.Get<GoalListener>();
+            var eventListener = sp.Get<EventListener>();
             gameEvents.ItemCollected += emoteListener.OnItemCollected;
             gameEvents.ItemCollected += goalListener.OnItemCollected;
             gameEvents.BossBeaten += goalListener.OnBossBeaten;
+            gameEvents.ExitingEncounter += eventListener.OnExitingEncounter;
+            gameEvents.BossBeaten += eventListener.OnBossBeaten;
         });
     }
     
@@ -448,6 +457,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<GameEventDispatcher>()
         ));
         AddSingleton<ShowItemNotificationHandler>();
+        AddSingleton<ShowEventNotificationHandler>();
         AddSingleton<TriggerTrapDialogHandler>(sp => new TriggerTrapDialogHandler(
             new InMemoryTrapDialogProvider()
         ));
@@ -475,6 +485,8 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
                     sp.Get<ReceiveItemHandler>());
                 consumer.AddHandler<ShowItemNotificationMessage>(
                     sp.Get<ShowItemNotificationHandler>());
+                consumer.AddHandler<ShowEventNotificationMessage>(
+                    sp.Get<ShowEventNotificationHandler>());
                 consumer.AddHandler<TriggerTrapDialogMessage>(
                     sp.Get<TriggerTrapDialogHandler>());
                 consumer.AddHandler<KillPlayerMessage>(

@@ -52,7 +52,7 @@ public class CachedLogicStateProvider : ILogicStateProvider
         _cachePool.Clear();
     }
 
-    public void OnExitingEncounter()
+    public void OnExitingEncounter(string encounterName)
     {
         _cachePool.Clear();
     }

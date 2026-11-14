@@ -36,7 +36,7 @@ public class PickupManager
         HandleLockDuringEncounter();
     }
 
-    public void OnExitingEncounter()
+    public void OnExitingEncounter(string encounterName)
     {
         HandleUnlockDuringEncounter();
     }

@@ -25,7 +25,6 @@ public class RandomizerManagerComponent: MonoBehaviour
         CrystalNpc.Freed += _gameEventDispatcher.DispatchNpcFreed;
         PlayerState.CurrencyChanged += _gameEventDispatcher.DispatchPlayerCurrencyChanged;
         EncounterClose.StaticBegun += _gameEventDispatcher.DispatchEnteringEncounter;
-        EncounterClose.StaticEnded += _gameEventDispatcher.DispatchExitingEncounter;
     }
 
     void OnDestory()
