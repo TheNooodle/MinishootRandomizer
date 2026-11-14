@@ -180,6 +180,7 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
             { typeof(ShuffleScarabs), new ShuffleScarabs(GetBooleanSettingValue("shuffle_scarabs")) },
             { typeof(ShuffleXpShards), new ShuffleXpShards(GetBooleanSettingValue("shuffle_xp_shards")) },
             { typeof(ShuffleSpirits), new ShuffleSpirits(GetBooleanSettingValue("shuffle_spirits")) },
+            { typeof(ShuffleMerchants), new ShuffleMerchants(GetBooleanSettingValue("shuffle_merchants")) },
             { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(GetBooleanSettingValue("shuffle_small_keys")) },
             { typeof(ShuffleBossKeys), new ShuffleBossKeys(GetBooleanSettingValue("shuffle_boss_keys")) },
             { typeof(TrapItemsAppearance), new TrapItemsAppearance(GetEnumSettingValue("trap_items_appearance", TrapItemsAppearanceValue.Anything)) },
@@ -334,6 +335,10 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
         if (GetSetting<ShuffleSpirits>().Enabled)
         {
             _locationPools.Add(LocationPool.Spirit);
+        }
+        if (GetSetting<ShuffleMerchants>().Enabled)
+        {
+            _locationPools.Add(LocationPool.MerchantNpc);
         }
     }
 

@@ -91,6 +91,7 @@ Concrete location types describe how a location is represented in the game:
 - `LinearShopLocation` and `ChoiceShopLocation` represent shop slots;
 - `DestroyableLocation` targets an object such as a pot, bush or rock;
 - `SpiritLocation` represents a spirit race;
+- `MerchantNpcLocation` represents an item shown in front of a merchant;
 - `DungeonRewardLocation` represents a dungeon reward.
 
 `DictionaryLocationFactory` selects the concrete type using hardcoded mappings, the location pool and naming conventions. It also contains the Unity selectors, coordinates and shop metadata needed to instantiate the game-facing location.

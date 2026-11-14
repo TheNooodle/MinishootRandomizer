@@ -17,6 +17,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
         { typeof(ShuffleScarabs), new ShuffleScarabs(true) },
         { typeof(ShuffleXpShards), new ShuffleXpShards(true) },
         { typeof(ShuffleSpirits), new ShuffleSpirits(true) },
+        { typeof(ShuffleMerchants), new ShuffleMerchants(true) },
         { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(true) },
         { typeof(ShuffleBossKeys), new ShuffleBossKeys(true) },
         { typeof(TrapItemsAppearance), new TrapItemsAppearance(TrapItemsAppearanceValue.MajorItems) },
@@ -142,6 +143,10 @@ public class DummyRandomizerEngine : IRandomizerEngine
         if (GetSetting<ShuffleSpirits>().Enabled)
         {
             pools.Add(LocationPool.Spirit);
+        }
+        if (GetSetting<ShuffleMerchants>().Enabled)
+        {
+            pools.Add(LocationPool.MerchantNpc);
         }
 
         return pools;
@@ -347,6 +352,7 @@ Forest - Secret pond bush: XP Crystals x5
 Forest - Secret within Secret: Spirit
 Forest - Tunnel below big tree enemy: XP Crystals x10
 Forest Grotto - After ramp: Progressive Cannon
+Forest Shop - Front item: XP Crystals x20
 Forest Shop - Item for sale 1: XP Crystals x25
 Forest Shop - Item for sale 2: HP Crystal Shard
 Forest Shop - Item for sale 3: XP Crystals x15
@@ -368,6 +374,7 @@ Green Grotto - Before race: HP Crystal Shard
 Green Grotto - Corner: XP Crystals x60
 Green Grotto - Drop: Scarab
 Green Grotto - Race Reward: XP Crystals x55
+Jar Shop - Front item: XP Crystals x20
 Jar Shop - Item for sale 1: Lucky Heart
 Jar Shop - Item for sale 2: Primordial Scarab Dialog
 Jar Shop - Item for sale 3: Energy Crystal Shard
@@ -423,10 +430,11 @@ Swamp - South West Island Hidden in trees Item: XP Crystals x20
 Swamp - Under rocks: XP Crystals x15
 Swamp Jumps Grotto - Drop: Vengeful Talisman
 Swamp Race - Reward: Scarab
+Swamp Shop - Extra: XP Crystals x5
+Swamp Shop - Front item: XP Crystals x20
 Swamp Shop - Item for sale 1: XP Crystals x65
 Swamp Shop - Item for sale 2: Scarab
 Swamp Shop - Item for sale 3: XP Crystals x10
-Swamp Shop - Extra: XP Crystals x5
 Swamp Tower - Top of tower: XP Crystals x45
 Town - Blacksmith Item for sale 1: HP Crystal Shard
 Town - Blacksmith Item for sale 2: XP Crystals x15

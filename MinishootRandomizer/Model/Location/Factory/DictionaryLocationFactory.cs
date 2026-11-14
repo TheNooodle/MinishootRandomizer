@@ -149,8 +149,15 @@ namespace MinishootRandomizer
             { "Swamp - Blocked tunnel", new ShardLocationReplacementData(190f, 120f, 0f) },
             { "Swamp - Hidden Before Big Enemy", new ShardLocationReplacementData(109f, 159f, 0f) },
             { "Swamp - Near cracked wall", new ShardLocationReplacementData(164f, 187f, 0f) },
-            { "Swamp Shop - Extra", new ShardLocationReplacementData(-479f, 142f, 0f) },
+            { "Swamp Shop - Extra", new ShardLocationReplacementData(-484f, 142f, 0f) },
             { "Town Pillars - Hidden below bridge", new ShardLocationReplacementData(-26f, 18f, 0f) }
+        };
+
+        private static Dictionary<string, MerchantNpcLocationReplacementData> _merchantNpcLocationToPosition = new()
+        {
+            { "Forest Shop - Front item", new MerchantNpcLocationReplacementData(-652f, -114f, 0f) },
+            { "Jar Shop - Front item", new MerchantNpcLocationReplacementData(-716f, 20f, 0f) },
+            { "Swamp Shop - Front item", new MerchantNpcLocationReplacementData(-479f, 142f, 0f) }
         };
 
         private static Dictionary<string, string> _crystalNpcLocationToGameObjectName = new()
@@ -336,6 +343,21 @@ namespace MinishootRandomizer
                 ShardLocationReplacementData replacementData = _shardLocationToReplacementData[name];
 
                 return new ShardLocation(
+                    name,
+                    logicRule,
+                    pool,
+                    new UnityEngine.Vector3(
+                        replacementData.X,
+                        replacementData.Y,
+                        replacementData.Z
+                    )
+                );
+            }
+            if (_merchantNpcLocationToPosition.ContainsKey(name))
+            {
+                MerchantNpcLocationReplacementData replacementData = _merchantNpcLocationToPosition[name];
+
+                return new MerchantNpcLocation(
                     name,
                     logicRule,
                     pool,

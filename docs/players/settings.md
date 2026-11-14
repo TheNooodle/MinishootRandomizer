@@ -6,6 +6,9 @@
     * Randomizes all 18 scarabs locations, hidden by their respectives destroyable objects. Scarabs will be available as normal pickup items.
 * Shuffle XP Shards
     * Randomizes the XP shards "groups" (not individual crystals). You will be able to receive XP via items.
+* Shuffle Merchants
+    * Randomizes the 3 merchants that are not in town.
+    * Each shop has an additional location, and the corresponding merchant must be "obtained" in order to use the shop.
 * Shuffle Small Keys
     * When enabled, all small keys of dungeons will be randomized outside of their respective dungeons.
     * When disabled, the keys will still be randomized within their dungeons.

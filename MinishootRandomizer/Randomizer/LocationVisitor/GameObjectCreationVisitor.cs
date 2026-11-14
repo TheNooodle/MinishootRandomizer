@@ -277,6 +277,28 @@ namespace MinishootRandomizer
             return new LoggableAction(compositeAction, _logger);
         }
 
+        public IPatchAction VisitMerchant(MerchantNpcLocation location, Item item)
+        {
+            _logger.LogDebug($"GameObjectCreationVisitor is visiting MerchantNpcLocation {location.Identifier}");
+            GameObject gameObject = _factory.CreateGameObjectForItem(item);
+
+            RandomizerPickup randomizerPickup = gameObject.GetComponent<RandomizerPickup>();
+            if (randomizerPickup == null)
+            {
+                throw new GameObjectCreationException($"GameObject does not have RandomizerPickup component for location {location.Identifier}");
+            }
+
+            gameObject.transform.position = location.Position;
+            gameObject.name = "Randomized " + item.Identifier + " at " + location.Identifier;
+
+            randomizerPickup.SetLocation(location);
+
+            _logger.LogDebug($"GameObjectCreationVisitor has created {item.Identifier} at {location.Position}");
+            CreatePickupAction createAction = new CreatePickupAction(_pickupManager, randomizerPickup);
+
+            return new LoggableAction(createAction, _logger);
+        }
+
         public IPatchAction VisitDungeonReward(DungeonRewardLocation location, Item item)
         {
             // do nothing

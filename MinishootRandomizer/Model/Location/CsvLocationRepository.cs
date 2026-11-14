@@ -79,6 +79,7 @@ namespace MinishootRandomizer
                 "Town NPC" => LocationPool.TownNpc,
                 "Scarab" => LocationPool.Scarab,
                 "Spirit" => LocationPool.Spirit,
+                "Merchant NPC" => LocationPool.MerchantNpc,
                 "Dungeon Small Key" => LocationPool.DungeonSmallKey,
                 "Dungeon Big Key" => LocationPool.DungeonBigKey,
                 "Dungeon Reward" => LocationPool.DungeonReward,

@@ -14,6 +14,7 @@ public class YamlTestSuiteProvider : ITestSuiteProvider
         { "shuffle_npcs", typeof(ShuffleNpcs) },
         { "shuffle_scarabs", typeof(ShuffleScarabs) },
         { "shuffle_xp_shards", typeof(ShuffleXpShards) },
+        { "shuffle_merchants", typeof(ShuffleMerchants) },
         { "shuffle_small_keys", typeof(ShuffleSmallKeys) },
         { "shuffle_boss_keys", typeof(ShuffleBossKeys) },
         { "blocked_forest", typeof(BlockedForest) },

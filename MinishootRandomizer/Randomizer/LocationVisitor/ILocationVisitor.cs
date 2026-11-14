@@ -8,6 +8,7 @@ namespace MinishootRandomizer
         IPatchAction VisitLinearShop(LinearShopLocation location, Item item);
         IPatchAction VisitParallelShop(ChoiceShopLocation location, Item item);
         IPatchAction VisitDestroyable(DestroyableLocation location, Item item);
+        IPatchAction VisitMerchant(MerchantNpcLocation location, Item item);
         IPatchAction VisitDungeonReward(DungeonRewardLocation location, Item item);
         IPatchAction VisitSpirit(SpiritLocation location, Item item);
     }
