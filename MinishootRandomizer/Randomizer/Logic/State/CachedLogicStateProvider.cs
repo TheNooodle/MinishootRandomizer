@@ -47,6 +47,11 @@ public class CachedLogicStateProvider : ILogicStateProvider
         _cachePool.Clear();
     }
 
+    public void OnEventMemorized(Event bounty)
+    {
+        _cachePool.Clear();
+    }
+
     public void OnBossBeaten(string bossIdentifier)
     {
         _cachePool.Clear();

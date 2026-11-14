@@ -203,8 +203,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
 
     public bool IsEventKnown(Event bounty)
     {
-        return true;
-        // return _progressionStorage.IsEventKnown(bounty);
+        return _progressionStorage.IsEventKnown(bounty);
     }
 
     public bool IsRandomized()

@@ -82,6 +82,7 @@ public class LocalLogicStateProvider : ILogicStateProvider
             }
 
             logicState.SetMerchantBounty(merchant, bounty.Identifier);
+            logicState.SetEventKnown(bounty.Identifier, _randomizerEngine.IsEventKnown(bounty));
             if (_randomizerEngine.IsEventCompleted(bounty))
             {
                 logicState.SetEventCompleted(bounty.Identifier);

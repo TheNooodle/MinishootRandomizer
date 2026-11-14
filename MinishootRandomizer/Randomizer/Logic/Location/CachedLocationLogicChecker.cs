@@ -91,6 +91,11 @@ public class CachedLocationLogicChecker : ILocationLogicChecker
         InvalidateCache();
     }
 
+    public void OnEventMemorized(Event bounty)
+    {
+        InvalidateCache();
+    }
+
     public void OnBossBeaten(string bossIdentifier)
     {
         InvalidateCache();

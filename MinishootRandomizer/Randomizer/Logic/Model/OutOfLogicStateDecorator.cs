@@ -36,6 +36,11 @@ public class OutOfLogicStateDecorator : LogicState
         return _baseLogicState.IsEventCompleted(eventName);
     }
 
+    public override bool IsEventKnown(string eventName)
+    {
+        return _baseLogicState.IsEventKnown(eventName);
+    }
+
     public override bool TryGetMerchantBounty(Merchants merchant, out string eventName)
     {
         return _baseLogicState.TryGetMerchantBounty(merchant, out eventName);

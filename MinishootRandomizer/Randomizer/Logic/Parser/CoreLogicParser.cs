@@ -449,6 +449,13 @@ public class CoreLogicParser : ILogicParser
                     return false;
                 }
 
+                // As long as the player has not talked to the merchant, the bounty event is not
+                // memorized, so buying is not constrained by the bounty yet.
+                if (!parameters.State.IsEventKnown(bountyEvent))
+                {
+                    return true;
+                }
+
                 return parameters.State.IsEventCompleted(bountyEvent);
 
             case ShopMode.Wallet:

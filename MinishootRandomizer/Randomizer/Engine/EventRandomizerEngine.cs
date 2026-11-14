@@ -9,6 +9,9 @@ public class EventRandomizerEngine : IRandomizerEngine
     public delegate void GoalCompletedHandler(Goals goal);
     public event GoalCompletedHandler GoalCompleted;
 
+    public delegate void EventMemorizedHandler(Event bounty);
+    public event EventMemorizedHandler EventMemorized;
+
     public EventRandomizerEngine(IRandomizerEngine innerEngine)
     {
         _innerEngine = innerEngine;
@@ -73,6 +76,7 @@ public class EventRandomizerEngine : IRandomizerEngine
     public void MemorizeEvent(Event bounty)
     {
         _innerEngine.MemorizeEvent(bounty);
+        EventMemorized?.Invoke(bounty);
     }
 
     public bool IsEventKnown(Event bounty)

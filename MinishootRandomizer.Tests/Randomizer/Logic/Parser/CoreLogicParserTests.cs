@@ -22,11 +22,12 @@ public class CoreLogicParserTests
         return new CoreLogicParser(_itemRepository, _regionRepository);
     }
 
-    private static LogicState CreateStateWithBounty(Merchants merchant, string bountyEvent, bool completed)
+    private static LogicState CreateStateWithBounty(Merchants merchant, string bountyEvent, bool completed, bool known = true)
     {
         LogicState state = new LogicState();
         state.SetSetting(new ShopModeSetting(ShopMode.Bounties));
         state.SetMerchantBounty(merchant, bountyEvent);
+        state.SetEventKnown(bountyEvent, known);
         if (completed)
         {
             state.SetEventCompleted(bountyEvent);
@@ -36,12 +37,23 @@ public class CoreLogicParserTests
     }
 
     [Fact]
-    public void CanBuyFrom_BountiesMode_BountyNotCompleted_ReturnsFalse()
+    public void CanBuyFrom_BountiesMode_BountyKnownButNotCompleted_ReturnsFalse()
     {
         CoreLogicParser parser = CreateParser();
-        LogicState state = CreateStateWithBounty(Merchants.Blacksmith, "Abyss Tower cleared", completed: false);
+        LogicState state = CreateStateWithBounty(Merchants.Blacksmith, "Abyss Tower cleared", completed: false, known: true);
 
         Assert.False(parser.ParseLogic("can_buy_from_blacksmith(1000)", state).Result);
+    }
+
+    [Fact]
+    public void CanBuyFrom_BountiesMode_BountyNotMemorized_ReturnsTrue()
+    {
+        // The player has not talked to the merchant yet: the bounty is not memorized, so the
+        // purchase is not constrained by the bounty completion.
+        CoreLogicParser parser = CreateParser();
+        LogicState state = CreateStateWithBounty(Merchants.Blacksmith, "Abyss Tower cleared", completed: false, known: false);
+
+        Assert.True(parser.ParseLogic("can_buy_from_blacksmith(1000)", state).Result);
     }
 
     [Fact]

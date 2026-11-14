@@ -7,6 +7,7 @@ public class LogicState
     private Dictionary<string, int> _itemCount = new();
     private List<ISetting> _settings = new();
     private HashSet<string> _completedEvents = new();
+    private HashSet<string> _knownEvents = new();
     private Dictionary<Merchants, string> _merchantBounties = new();
 
     public void AddItemCount(Item item, int count = 1)
@@ -70,6 +71,23 @@ public class LogicState
     public virtual bool IsEventCompleted(string eventName)
     {
         return _completedEvents.Contains(eventName);
+    }
+
+    public void SetEventKnown(string eventName, bool known = true)
+    {
+        if (known)
+        {
+            _knownEvents.Add(eventName);
+        }
+        else
+        {
+            _knownEvents.Remove(eventName);
+        }
+    }
+
+    public virtual bool IsEventKnown(string eventName)
+    {
+        return _knownEvents.Contains(eventName);
     }
 
     public void SetMerchantBounty(Merchants merchant, string eventName)

@@ -373,6 +373,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.ExitingEncounter += logicStateProvider.OnExitingEncounter;
             gameEvents.BossBeaten += logicStateProvider.OnBossBeaten;
             randomizerEngine.GoalCompleted += logicStateProvider.OnGoalCompleted;
+            randomizerEngine.EventMemorized += logicStateProvider.OnEventMemorized;
         });
 
         AddSingleton<ILogicStateProvider>(sp => sp.Get<CachedLogicStateProvider>());
@@ -402,6 +403,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.ExitingEncounter += regionLogicChecker.OnExitingEncounter;
             gameEvents.BossBeaten += regionLogicChecker.OnBossBeaten;
             randomizerEngine.GoalCompleted += regionLogicChecker.OnGoalCompleted;
+            randomizerEngine.EventMemorized += regionLogicChecker.OnEventMemorized;
         });
 
         AddSingleton<IRegionLogicChecker>(sp => sp.Get<CachedRegionLogicChecker>());
@@ -433,6 +435,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             gameEvents.ExitingEncounter += logicChecker.OnExitingEncounter;
             gameEvents.BossBeaten += logicChecker.OnBossBeaten;
             randomizerEngine.GoalCompleted += logicChecker.OnGoalCompleted;
+            randomizerEngine.EventMemorized += logicChecker.OnEventMemorized;
         });
         
         AddSingleton<ILocationLogicChecker>(sp => sp.Get<CachedLocationLogicChecker>());
