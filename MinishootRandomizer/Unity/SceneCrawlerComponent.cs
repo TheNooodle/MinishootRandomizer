@@ -33,6 +33,9 @@ public class SceneCrawlerComponent : MonoBehaviour
             new CloningData("Family Parent 1 NPC", new ByName("Familly1", typeof(Npc)), CloningType.Copy),
             new CloningData("Family Parent 2 NPC", new ByName("Familly2", typeof(Npc)), CloningType.Copy),
             new CloningData("Family Child NPC", new ByName("Familly3", typeof(Npc)), CloningType.Copy),
+            new CloningData("Bush Merchant NPC", new ByName("MercantBusher", typeof(Npc)), CloningType.Copy),
+            new CloningData("Frogger Merchant NPC", new ByName("MercantFrogger", typeof(Npc)), CloningType.Copy),
+            new CloningData("Jar Merchant NPC", new ByName("MercantJar", typeof(Npc)), CloningType.Copy),
         }),
         new CrawlableScene("Overworld", new List<CloningData>()
         {
@@ -57,7 +60,7 @@ public class SceneCrawlerComponent : MonoBehaviour
             new CloningData("Blacksmith NPC", new ByName("Blacksmith", typeof(Npc)), CloningType.Copy),
             new CloningData("Explorer NPC", new ByName("Explorer", typeof(Npc)), CloningType.Copy),
             new CloningData("Healer NPC", new ByName("Healer", typeof(Npc)), CloningType.Copy),
-            new CloningData("Merchant NPC", new ByName("MercantHub", typeof(Npc)), CloningType.Copy),
+            new CloningData("Town Merchant NPC", new ByName("MercantHub", typeof(Npc)), CloningType.Copy),
             new CloningData("Scarab Collector NPC", new ByName("ScarabCollector", typeof(Npc)), CloningType.Copy),
             new CloningData(Item.EnchantedPowers, new ByName("PickupModuleFreePower", typeof(ModulePickup))),
         }),

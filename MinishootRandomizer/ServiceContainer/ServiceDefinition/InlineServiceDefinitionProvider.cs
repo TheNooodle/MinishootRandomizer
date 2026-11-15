@@ -659,6 +659,11 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<ILogger>()
         ));
         
+        ConfigurePatcher<MerchantWorldStatePatcher>(sp => new MerchantWorldStatePatcher(
+            sp.Get<IRandomizerEngine>(),
+            sp.Get<ILogger>()
+        ));
+        
         ConfigurePatcher<TrackerPatcher>(sp => new TrackerPatcher(
             sp.Get<IRandomizerEngine>(),
             sp.Get<IObjectFinder>(),
@@ -721,6 +726,11 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             var patcher = sp.Get<T>();
             
             // Standard event method for all patchers
+            if (patcher.GetType().GetMethod("OnLoadingSaveFile") != null) {
+                gameEvents.LoadingSaveFile += (GameEventDispatcher.LoadingSaveFileHandler)Delegate.CreateDelegate(
+                    typeof(GameEventDispatcher.LoadingSaveFileHandler), patcher, "OnLoadingSaveFile");
+            }
+
             if (patcher.GetType().GetMethod("OnEnteringGameLocation") != null) {
                 gameEvents.EnteringGameLocation += (GameEventDispatcher.EnteringGameLocationHandler)Delegate.CreateDelegate(
                     typeof(GameEventDispatcher.EnteringGameLocationHandler), patcher, "OnEnteringGameLocation");

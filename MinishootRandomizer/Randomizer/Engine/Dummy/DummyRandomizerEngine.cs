@@ -351,7 +351,7 @@ Forest - Secret pond behind bushes: Ancient Tablet
 Forest - Secret pond bush: XP Crystals x5
 Forest - Secret within Secret: Spirit
 Forest - Tunnel below big tree enemy: XP Crystals x10
-Forest Grotto - After ramp: Progressive Cannon
+Forest Grotto - After ramp: Frogger Merchant
 Forest Shop - Front item: XP Crystals x20
 Forest Shop - Item for sale 1: XP Crystals x25
 Forest Shop - Item for sale 2: HP Crystal Shard
@@ -363,8 +363,8 @@ Green - Button Item: XP Crystals x25
 Green - Closed Arena Item: Small Key (Dungeon 2)
 Green - Crossroad Arena Item: Spirit Dash
 Green - Forest Entrance: XP Crystals x65
-Green - Grove near button: Scarab
-Green - Grove under ruins: XP Crystals x20
+Green - Grove near button: Bush Merchant
+Green - Grove under ruins: Jar Merchant
 Green - Hidden before Island Arena: Swamp Map
 Green - Island Arena Item: Small Key (Dungeon 1)
 Green - Outside Dungeon 1 Cave: Small Key (Dungeon 3)

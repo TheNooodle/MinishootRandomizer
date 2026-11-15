@@ -24,7 +24,10 @@ public class PrefabSpriteProvider : ISpriteProvider, IPrefabCollector
         { "Family Parent 2 NPC", new Tuple<float, float>(0.7f, -50f) },
         { "Family Child NPC", new Tuple<float, float>(0.7f, -50f) },
         { "Healer NPC", new Tuple<float, float>(0.7f, -50f) },
-        { "Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
+        { "Town Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
+        { "Bush Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
+        { "Frogger Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
+        { "Jar Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
         { "Scarab Collector NPC", new Tuple<float, float>(0.7f, -50f) },
     };
 
@@ -71,7 +74,7 @@ public class PrefabSpriteProvider : ISpriteProvider, IPrefabCollector
         if (_spriteParameters.ContainsKey(prefabIdentifier))
         {
             return new SpriteData(sprite, _spriteParameters[prefabIdentifier].Item1, _spriteParameters[prefabIdentifier].Item2);
-        }        
+        }
 
         return new SpriteData(sprite);
     }
