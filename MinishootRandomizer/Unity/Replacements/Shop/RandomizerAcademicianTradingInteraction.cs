@@ -7,7 +7,7 @@ public class RandomizerAcademicianTradingInteraction : RandomizerNpcTradingInter
     private ILogger _logger;
 
     private const int InitialXpValue = 10;
-    private const int XpFactor = 10;
+    private const int XpFactor = 5;
     private const int SuperCrystalsCost = 10;
 
     protected override void Awake()

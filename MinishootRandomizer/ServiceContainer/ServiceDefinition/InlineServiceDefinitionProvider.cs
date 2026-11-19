@@ -263,6 +263,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<IArchipelagoClient>(),
             sp.Get<IItemRepository>(),
             sp.Get<ILocationRepository>(),
+            sp.Get<IEventRepository>(),
             sp.Get<IProgressionStorage>(),
             sp.Get<IMessageDispatcher>(),
             sp.Get<ILogger>()

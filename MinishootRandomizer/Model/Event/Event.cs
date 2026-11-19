@@ -8,6 +8,9 @@ public class Event
     public const string CrystalGroveTowerCleared = "Crystal Grove Tower cleared";
     public const string DesertBossBeaten = "Desert boss beaten";
     public const string DesertTempleBossBeaten = "Desert Temple boss beaten";
+    public const string Dungeon1BossBeaten = "Dungeon 1 boss beaten";
+    public const string Dungeon2BossBeaten = "Dungeon 2 boss beaten";
+    public const string Dungeon3BossBeaten = "Dungeon 3 boss beaten";
     public const string Dungeon5BossBeaten = "Dungeon 5 boss beaten";
     public const string Dungeon5DarkSpiritsBeaten = "Dungeon 5 dark spirits beaten";
     public const string ForestBossBeaten = "Forest boss beaten";

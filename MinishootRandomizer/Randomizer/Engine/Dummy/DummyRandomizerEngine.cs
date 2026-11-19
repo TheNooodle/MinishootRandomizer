@@ -44,11 +44,11 @@ public class DummyRandomizerEngine : IRandomizerEngine
 
     private Dictionary<Merchants, string> _bounties = new()
     {
-        { Merchants.Blacksmith, "Abyss Tower cleared"},
+        { Merchants.Blacksmith, Event.Dungeon1BossBeaten},
         { Merchants.BushMerchant, "Beach boss beaten"},
         { Merchants.FroggerMerchant, "Crystal Grove Temple boss beaten"},
-        { Merchants.JarMerchant, "Crystal Grove Tower cleared"},
-        { Merchants.TownMerchant, "Desert boss beaten"},
+        { Merchants.JarMerchant, Event.Dungeon3BossBeaten},
+        { Merchants.TownMerchant, Event.Dungeon2BossBeaten},
     };
 
     public DummyRandomizerEngine(

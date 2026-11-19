@@ -1,13 +1,24 @@
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json.Linq;
 
 namespace MinishootRandomizer;
 
 public class ArchipelagoRandomizerEngine : IRandomizerEngine
 {
+    private static readonly Dictionary<Merchants, string> _merchantStorageNames = new()
+    {
+        { Merchants.Blacksmith, "Blacksmith" },
+        { Merchants.BushMerchant, "Bush Merchant" },
+        { Merchants.FroggerMerchant, "Frogger Merchant" },
+        { Merchants.JarMerchant, "Jar Merchant" },
+        { Merchants.TownMerchant, "Town Merchant" },
+    };
+
     private readonly IArchipelagoClient _client;
     private readonly IItemRepository _itemRepository;
     private readonly ILocationRepository _locationRepository;
+    private readonly IEventRepository _eventRepository;
     private readonly IProgressionStorage _progressionStorage;
     private readonly IMessageDispatcher _messageDispatcher;
     private readonly ILogger _logger = new NullLogger();
@@ -17,11 +28,13 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
     private List<LocationPool> _locationPools = new();
     private List<Location> _locations = new();
     private List<Location> _checkedLocations = new();
+    private Dictionary<Merchants, Event> _bountyEvents = new();
 
     public ArchipelagoRandomizerEngine(
         IArchipelagoClient client,
         IItemRepository itemRepository,
         ILocationRepository locationRepository,
+        IEventRepository eventRepository,
         IProgressionStorage progressionStorage,
         IMessageDispatcher messageDispatcher,
         ILogger logger = null
@@ -30,6 +43,7 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
         _client = client;
         _itemRepository = itemRepository;
         _locationRepository = locationRepository;
+        _eventRepository = eventRepository;
         _progressionStorage = progressionStorage;
         _messageDispatcher = messageDispatcher;
         _logger = logger ?? new NullLogger();
@@ -379,7 +393,36 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
 
     public Event GetBounty(Merchants merchant)
     {
-        throw new NotImplementedException();
+        if (_bountyEvents.TryGetValue(merchant, out Event cachedBounty))
+        {
+            return cachedBounty;
+        }
+
+        object value = _client.GetDataStorageValue("merchant_bounties");
+
+        if (value is not JObject bounties)
+        {
+            throw new ArchipelagoLogicException(
+                $"Value of 'merchant_bounties' in the data storage is not a dictionary."
+            );
+        }
+
+        if (!_merchantStorageNames.TryGetValue(merchant, out string merchantName))
+        {
+            throw new ArgumentException($"Unknown merchant {merchant}.", nameof(merchant));
+        }
+
+        JToken bountyToken = bounties[merchantName];
+        if (bountyToken == null || bountyToken.Type == JTokenType.Null)
+        {
+            throw new ArchipelagoLogicException($"No bounty stored for merchant {merchantName}.");
+        }
+
+        string eventIdentifier = (string)bountyToken;
+        Event bounty = _eventRepository.Get(eventIdentifier);
+        _bountyEvents[merchant] = bounty;
+
+        return bounty;
     }
 
     public bool IsEventCompleted(Event eventToCheck)
@@ -441,5 +484,6 @@ public class ArchipelagoRandomizerEngine : IRandomizerEngine
         _locationPools.Clear();
         _locations.Clear();
         _checkedLocations.Clear();
+        _bountyEvents.Clear();
     }
 }

@@ -1,10 +1,10 @@
 ﻿Name,Category,Item pool,Count,Notes
 Abyss Map,Filler,Default,1,MapPickupAbyss
-Academician,Filler,Town NPC,1,Academician
+Academician,Helpful,Town NPC,1,Academician
 Advanced Energy,Helpful,Default,1,PickupModuleBoostCost
 Ancient Astrolabe,Filler,Default,1,
-Ancient Tablet,Filler,Default,5,LorePickup1
-Bard,Progression,Town NPC,1,Filler if true ending is not needed
+Ancient Tablet,Helpful,Default,5,LorePickup1
+Bard,Progression,Town NPC,1,
 Beach Map,Filler,Default,1,MapPickupBeach
 Blacksmith,Progression,Town NPC,1,
 Blastshot,Progression,Default,0,

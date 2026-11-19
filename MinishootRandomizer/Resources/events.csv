@@ -5,6 +5,9 @@ Crystal Grove Temple boss beaten,Beat the Crystal Grove Temple boss,Crystal Grov
 Crystal Grove Tower cleared,Clear all encounters in the Crystal Grove Tower,Crystal Grove Tower,can_fight_lvl3,Encounter
 Desert boss beaten,Beat the Desert boss,Desert,can_fight_lvl3,Boss
 Desert Temple boss beaten,Beat the Desert Temple boss,Desert Temple,can_cross_gaps and can_fight_lvl3 and can_light_torches and can_destroy_crystals,Boss
+Dungeon 1 boss beaten,Beat the Dungeon 1 boss,Dungeon 1 - North,have_d1_boss_key and can_fight_lvl2,Boss
+Dungeon 2 boss beaten,Beat the Dungeon 2 boss,Dungeon 2 - Main,have_d2_boss_key and can_destroy_rocks and can_cross_tight_gaps and can_fight_lvl3 and have_d2_keys(4),Boss
+Dungeon 3 boss beaten,Beat the Dungeon 3 boss,Dungeon 3 - Entrance,can_surf_dungeon and can_fight_lvl4 and have_d3_boss_key,Boss
 Dungeon 5 boss beaten,Beat the Dungeon 5 boss,Dungeon 5 - Boss,true,Goal
 Dungeon 5 dark spirits beaten,Beat the 2 dark spirits in Dungeon 5,Dungeon 5 - West wing,can_clear_both_d5_arenas,Boss
 Forest boss beaten,Beat the Forest boss,Forest - South,can_fight_lvl3,Boss

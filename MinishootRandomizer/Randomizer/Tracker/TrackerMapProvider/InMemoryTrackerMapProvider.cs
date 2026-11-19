@@ -354,7 +354,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 1 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon1BossBeaten)
                 ),
                 new MarkerData(
                     markerName: "Dungeon 2",
@@ -382,7 +383,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     }),
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 2 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon2BossBeaten)
                 ),
                 new MarkerData(
                     markerName: "Dungeon 3",
@@ -413,7 +415,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     }),
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 3 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon3BossBeaten)
                 ),
                 new MarkerData(
                     markerName: "Dungeon 4",
@@ -1294,7 +1297,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 1 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon1BossBeaten)
                 ),
             }
         ),
@@ -1446,7 +1450,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 2 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon2BossBeaten)
                 ),
             }
         ),
@@ -1607,7 +1612,8 @@ public class InMemoryTrackerMapProvider : ITrackerMapProvider
                     },
                     objectiveMarkerData: new ObjectiveMarkerData(
                         "Dungeon 3 - Dungeon reward", Goals.Dungeon5
-                    )
+                    ),
+                    eventMarkerData: new EventMarkerData(Event.Dungeon3BossBeaten)
                 ),
             }
         ),

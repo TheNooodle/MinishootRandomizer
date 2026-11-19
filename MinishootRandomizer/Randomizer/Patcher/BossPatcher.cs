@@ -14,6 +14,21 @@ public class BossPatcher
                 "Cave 328 Miniboss Blober T3 S3"
             }
         },
+        { "Dungeon1", new List<string>
+            {
+                "Dungeon1 092 Boss1 T1 S3"
+            }
+        },
+        { "Dungeon2", new List<string>
+            {
+                "Dungeon2 209 Boss2 T1 S3"
+            }
+        },
+        { "Dungeon3", new List<string>
+            {
+                "Dungeon3 085 Boss3 T3 S3"
+            }
+        },
         { "Dungeon5", new List<string>
             {
                 "Dungeon5 167 Boss4 T3 S3",
