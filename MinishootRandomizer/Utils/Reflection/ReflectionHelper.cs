@@ -5,7 +5,7 @@ namespace MinishootRandomizer;
 
 public static class ReflectionHelper
 {
-    public static void InvokeStaticAction(Type type, string actionName)
+    public static void InvokeStaticAction(Type type, string actionName, params object[] parameters)
     {
         ILogger logger = Plugin.ServiceContainer.Get<ILogger>();
         Delegate eventDelegate = GetEventDelegate(type, actionName);
@@ -14,7 +14,7 @@ public static class ReflectionHelper
         {
             try
             {
-                eventDelegate.GetInvocationList()[i].DynamicInvoke();
+                eventDelegate.GetInvocationList()[i].DynamicInvoke(parameters);
             }
             catch (Exception e)
             {

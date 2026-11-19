@@ -165,7 +165,7 @@ namespace MinishootRandomizer
             }
 
             int price = ComputePrice(location);
-            RandomizedShopSlot shopSlot = new RandomizedShopSlot(location, item, price, location.DefaultCurrency);
+            RandomizedShopSlot shopSlot = new RandomizedShopSlot(item, price, location.DefaultCurrency, location);
             interaction.AddShopSlot(shopSlot, shopReplacement.LocationNames.IndexOf(location.Identifier));
 
             return new NullAction();
@@ -205,7 +205,7 @@ namespace MinishootRandomizer
 
             // Next, we need to create a RandomizedShopSlot for this location and item
             int price = ComputePrice(location);
-            RandomizedShopSlot shopSlot = new RandomizedShopSlot(location, item, price, location.DefaultCurrency);
+            RandomizedShopSlot shopSlot = new RandomizedShopSlot(item, price, location.DefaultCurrency, location);
 
             // Then, we need to create the item pickup GameObject and assign the RandomizedShopSlot to it
             GameObject replacementGameObject = _factory.CreateGameObjectForItem(item);

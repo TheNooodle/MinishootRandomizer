@@ -20,7 +20,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
     private DialogBubble _dialog;
     private Npc _npc;
     private List<RandomizedShopSlot> _shopSlots = new List<RandomizedShopSlot>();
-    private RandomizedShopSlot _currentSlot = null;
+    protected RandomizedShopSlot _currentSlot = null;
     private RandomizerPickup _currentPickup = null;
     private Dictionary<string, ItemPresentation> _itemPresentations = new Dictionary<string, ItemPresentation>();
 
@@ -86,7 +86,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 
     protected override void MiniUpdate()
     {
-        if (!Player.Instance.Active || ItemType == ItemType.SelectedPickup)
+        if (!Player.Instance.Active || ItemType != ItemType.NextPickup)
         {
             return;
         }
@@ -102,7 +102,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
             }
         }
 
-        if (_active && HasInteractionLeft)
+        if (_active && CanShowDialog())
         {
             if (num > _npc.DistanceGreet * 1.05f)
             {
@@ -128,10 +128,8 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         }
     }
 
-    public void Show(RandomizerPickup pickup = null)
+    protected virtual ItemPresentation ResolveShopSlot(RandomizerPickup pickup = null)
     {
-        _active = true;
-
         RandomizedShopSlot shopSlot = null;
         ItemPresentation itemPresentation = null;
         if (pickup == null)
@@ -141,7 +139,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
             {
                 _logger.LogError("No shop slot found for " + name + " trading interaction.");
 
-                return;
+                return null;
             }
             else
             {
@@ -165,7 +163,21 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         _currentSlot = shopSlot;
         _currentPickup = pickup;
 
-        if (HasInteractionLeft)
+        return itemPresentation;
+    }
+
+    protected virtual bool CanShowDialog()
+    {
+        return HasInteractionLeft;
+    }
+
+    public void Show(RandomizerPickup pickup = null)
+    {
+        _active = true;
+
+        ItemPresentation itemPresentation = ResolveShopSlot(pickup);
+
+        if (CanShowDialog() && itemPresentation != null)
         {
             Player.Emote.Play(Emotes.Question);
             PopDialog(itemPresentation);
@@ -211,7 +223,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
 
     private void TryInteract()
     {
-        if (_active && Player.Instance.Active && !PauseManager.IsPaused && _npc.Freed && HasInteractionLeft)
+        if (_active && Player.Instance.Active && !PauseManager.IsPaused && _npc.Freed && CanShowDialog())
         {
             TryTrade();
         }
@@ -271,7 +283,10 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
         else
         {
             _currentSlot.Item.Collect();
-            _randomizerEngine.CheckLocation(_currentSlot.Location);
+            if (_currentSlot.Location != null)
+            {
+                _randomizerEngine.CheckLocation(_currentSlot.Location);
+            }
             _gameEventDispatcher.DispatchItemCollected(_currentSlot.Item);
         }
     }

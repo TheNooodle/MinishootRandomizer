@@ -19,4 +19,9 @@ public class ItemPresentation
         _description = description;
         _spriteData = spriteData;
     }
+
+    public void SetDescription(string description)
+    {
+        _description = description;
+    }
 }

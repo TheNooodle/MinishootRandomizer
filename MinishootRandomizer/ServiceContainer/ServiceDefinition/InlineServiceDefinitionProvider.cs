@@ -607,6 +607,12 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
             sp.Get<IObjectFinder>(),
             sp.Get<ILogger>()
         ));
+
+        ConfigurePatcher<AcademicianPatcher>(sp => new AcademicianPatcher(
+            sp.Get<IRandomizerEngine>(),
+            sp.Get<IObjectFinder>(),
+            sp.Get<ILogger>()
+        ));
         
         ConfigurePatcher<ItemReplacementPatcher>(sp => new ItemReplacementPatcher(
             sp.Get<IRandomizerEngine>(),

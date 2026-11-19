@@ -7,11 +7,27 @@ public class LoreItem : Item
 
     public override void Collect()
     {
-        PlayerState.SetCurrency(Currency.Lore, 1);
+        int tabletIndex = GetTabletCount() + 1;
+        WorldState.Set("LorePickupGiven" + tabletIndex, value: true);
+        ReflectionHelper.InvokeStaticAction(typeof(NpcInteraction), "TabletGiven", tabletIndex);
     }
 
     public override int GetOwnedQuantity()
     {
-        return PlayerState.Currency[Currency.Lore];
+        return GetTabletCount();
+    }
+
+    public static int GetTabletCount()
+    {
+        int count = 0;
+        for (int i = 1; i <= 5; i++)
+        {
+            if (WorldState.Get("LorePickupGiven" + i))
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 }
