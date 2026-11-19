@@ -7,24 +7,24 @@ namespace MinishootRandomizer;
 /// The cap depends on the number of ProgressiveWallets owned by the player:
 /// no wallet: 10 SuperCrystals max, one wallet: 50, two or more: unlimited.
 /// </summary>
-public static class SuperCrystalCap
+public class SuperCrystalCapHelper
 {
     private const int MaxSuperCrystalsWithoutWallet = 10;
     private const int MaxSuperCrystalsWithOneWallet = 50;
 
+    private readonly IRandomizerEngine _randomizerEngine;
+
+    public SuperCrystalCapHelper(IRandomizerEngine randomizerEngine)
+    {
+        _randomizerEngine = randomizerEngine;
+    }
+
     /// <summary>
     /// Returns true if the current game is randomized and the shop mode is Wallet.
     /// </summary>
-    public static bool IsWalletMode()
+    public bool IsWalletMode()
     {
-        IServiceContainer serviceContainer = Plugin.ServiceContainer;
-        if (serviceContainer == null || !serviceContainer.Has<IRandomizerEngine>())
-        {
-            return false;
-        }
-
-        IRandomizerEngine randomizerEngine = serviceContainer.Get<IRandomizerEngine>();
-        return randomizerEngine.IsRandomized() && randomizerEngine.GetSetting<ShopModeSetting>().Value == ShopMode.Wallet;
+        return _randomizerEngine.IsRandomized() && _randomizerEngine.GetSetting<ShopModeSetting>().Value == ShopMode.Wallet;
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class SuperCrystalCap
     /// Throws if the cap is not applicable, i.e. the game is not randomized
     /// or the shop mode is not Wallet.
     /// </summary>
-    public static int GetCap()
+    public int GetCap()
     {
         if (!IsWalletMode())
         {
@@ -48,7 +48,7 @@ public static class SuperCrystalCap
         return walletCount == 0 ? MaxSuperCrystalsWithoutWallet : MaxSuperCrystalsWithOneWallet;
     }
 
-    public static int GetWalletCount()
+    public int GetWalletCount()
     {
         int walletCount = 0;
         for (int i = 0; i < 2; i++)

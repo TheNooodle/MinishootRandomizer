@@ -5,13 +5,25 @@ namespace MinishootRandomizer;
 
 public class ShopModeHarmonyPatcher
 {
+    private static SuperCrystalCapHelper GetSuperCrystalCapHelper()
+    {
+        IServiceContainer serviceContainer = Plugin.ServiceContainer;
+        if (serviceContainer == null || !serviceContainer.Has<SuperCrystalCapHelper>())
+        {
+            return null;
+        }
+
+        return serviceContainer.Get<SuperCrystalCapHelper>();
+    }
+
     [HarmonyPatch(typeof(PlayerState))]
     [HarmonyPatch("SetCurrency", MethodType.Normal)]
     public static class PlayerState_SetCurrency_Patch
     {
         public static void Prefix(ref Currency type, ref int increment)
         {
-            if (!SuperCrystalCap.IsWalletMode())
+            SuperCrystalCapHelper superCrystalCap = GetSuperCrystalCapHelper();
+            if (superCrystalCap == null || !superCrystalCap.IsWalletMode())
             {
                 return;
             }
@@ -24,7 +36,7 @@ public class ShopModeHarmonyPatcher
             }
 
             // No wallet: 10 SuperCrystals max. One wallet: 50. Two or more: no limit.
-            int cap = SuperCrystalCap.GetCap();
+            int cap = superCrystalCap.GetCap();
             int current = PlayerState.Currency[type];
             if (current >= cap)
             {
@@ -51,7 +63,8 @@ public class ShopModeHarmonyPatcher
 
         public static void Postfix(Enemy enemy)
         {
-            if (!SuperCrystalCap.IsWalletMode() || enemy.IsInArena || enemy is Boss)
+            SuperCrystalCapHelper superCrystalCap = GetSuperCrystalCapHelper();
+            if (superCrystalCap == null || !superCrystalCap.IsWalletMode() || enemy.IsInArena || enemy is Boss)
             {
                 return;
             }

@@ -22,7 +22,7 @@ public class SuperCrystalCapColorPatcher
     // Hex color #FFD800.
     private static readonly Color CapColor = new Color32(0xFF, 0xD8, 0x00, 0xFF);
 
-    private readonly IRandomizerEngine _randomizerEngine;
+    private readonly SuperCrystalCapHelper _superCrystalCapHelper;
     private readonly IObjectFinder _objectFinder;
     private readonly ILogger _logger;
 
@@ -30,9 +30,9 @@ public class SuperCrystalCapColorPatcher
     private CurrencyValue _hudValue = null;
     private CurrencyValue _pauseMenuValue = null;
 
-    public SuperCrystalCapColorPatcher(IRandomizerEngine randomizerEngine, IObjectFinder objectFinder, ILogger logger)
+    public SuperCrystalCapColorPatcher(SuperCrystalCapHelper superCrystalCapHelper, IObjectFinder objectFinder, ILogger logger)
     {
-        _randomizerEngine = randomizerEngine;
+        _superCrystalCapHelper = superCrystalCapHelper;
         _objectFinder = objectFinder;
         _logger = logger;
     }
@@ -70,17 +70,12 @@ public class SuperCrystalCapColorPatcher
 
     private void UpdateColor()
     {
-        if (!_randomizerEngine.IsRandomized())
+        if (!_superCrystalCapHelper.IsWalletMode())
         {
             return;
         }
 
-        if (_randomizerEngine.GetSetting<ShopModeSetting>().Value != ShopMode.Wallet)
-        {
-            return;
-        }
-
-        int cap = SuperCrystalCap.GetCap();
+        int cap = _superCrystalCapHelper.GetCap();
         int current = PlayerState.Currency[Currency.SuperCrystal];
 
         _hudValue = GetCachedValue(ref _hudValue, ResolveHudValue);

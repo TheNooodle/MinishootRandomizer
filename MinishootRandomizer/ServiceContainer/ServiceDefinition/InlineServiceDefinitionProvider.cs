@@ -300,6 +300,10 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         
         AddSingleton<IRandomizerEngine>(sp => sp.Get<EventRandomizerEngine>());
         
+        AddSingleton<SuperCrystalCapHelper>(sp => new SuperCrystalCapHelper(
+            sp.Get<IRandomizerEngine>()
+        ));
+        
         AddSingleton<CoreItemPresentationProvider>(sp => new CoreItemPresentationProvider(
             sp.Get<ISpriteProvider>(),
             sp.Get<IRandomizerEngine>()
@@ -717,7 +721,7 @@ public class InlineServiceDefinitionProvider : IServiceDefinitionProvider
         ));
         
         ConfigurePatcher<SuperCrystalCapColorPatcher>(sp => new SuperCrystalCapColorPatcher(
-            sp.Get<IRandomizerEngine>(),
+            sp.Get<SuperCrystalCapHelper>(),
             sp.Get<IObjectFinder>(),
             sp.Get<ILogger>()
         ));
