@@ -5,6 +5,7 @@ namespace MinishootRandomizer;
 public class ItemViewHUDComponent : MonoBehaviour
 {
     private Item _item;
+    private int _requiredItemCount = 1;
 
     private CanvasRenderer _canvasRenderer;
 
@@ -21,7 +22,7 @@ public class ItemViewHUDComponent : MonoBehaviour
         }
 
         int itemCount = _item.GetOwnedQuantity();
-        if (itemCount > 0)
+        if (itemCount >= _requiredItemCount)
         {
             _canvasRenderer.SetColor(Color.white);
         }
@@ -31,8 +32,9 @@ public class ItemViewHUDComponent : MonoBehaviour
         }
     }
 
-    public void SetItem(Item item)
+    public void SetItem(Item item, int? requiredItemCount = null)
     {
         _item = item;
+        _requiredItemCount = requiredItemCount ?? 1;
     }
 }

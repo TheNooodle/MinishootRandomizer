@@ -27,6 +27,12 @@ public class ItemViewsPatcher
         new ItemView("TorchLit", Item.Flameshot, new Vector2(52, 0), new Vector2(30, 30), new ByName("SkillViewSupershot"))
     };
 
+    private static readonly List<ItemView> _walletsItemViews = new()
+    {
+        new ItemView("PlusSign", Item.ProgressiveWallet, new Vector2(52, 29), new Vector2(40, 40), new ByName("Currencies"), 1, "CrystalSuper"),
+        new ItemView("PlusSign", Item.ProgressiveWallet, new Vector2(97, 29), new Vector2(40, 40), new ByName("Currencies"), 2, "CrystalSuper")
+    };
+
     public ItemViewsPatcher(IRandomizerEngine randomizerEngine, IItemViewFactory itemViewFactory, ILogger logger)
     {
         _randomizerEngine = randomizerEngine;
@@ -80,6 +86,20 @@ public class ItemViewsPatcher
         if (splitSupershot.Enabled)
         {
             foreach (ItemView itemView in _splitSupershotItemViews)
+            {
+                IPatchAction patchAction = new LoggableAction(
+                    new CreateItemViewAction(itemView, _itemViewFactory),
+                    _logger
+                );
+                patchAction.Patch();
+                _patchActions.Add(patchAction);
+            }
+        }
+
+        // Progressive wallet "+" icons, only in wallet shop mode
+        if (_randomizerEngine.GetSetting<ShopModeSetting>().Value == ShopMode.Wallet)
+        {
+            foreach (ItemView itemView in _walletsItemViews)
             {
                 IPatchAction patchAction = new LoggableAction(
                     new CreateItemViewAction(itemView, _itemViewFactory),

@@ -25,6 +25,16 @@ public class CoreItemViewFactory : IItemViewFactory
             throw new Exception(itemView.ParentSelector + " not found for " + itemView.ItemIdentifier.RemoveSpace() + " view!");
         }
 
+        if (!string.IsNullOrEmpty(itemView.ChildObjectName))
+        {
+            Transform child = parent.transform.Find(itemView.ChildObjectName);
+            if (child == null)
+            {
+                throw new Exception(itemView.ChildObjectName + " child not found on " + itemView.ParentSelector + " for " + itemView.ItemIdentifier.RemoveSpace() + " view!");
+            }
+            parent = child.gameObject;
+        }
+
         GameObject itemViewObject = new GameObject(itemView.ItemIdentifier + "ItemViewHUD");
         itemViewObject.transform.SetParent(parent.transform, false);
         RectTransform rectTransform = itemViewObject.AddComponent<RectTransform>();
@@ -38,7 +48,7 @@ public class CoreItemViewFactory : IItemViewFactory
         Image spriteImage = itemViewObject.AddComponent<Image>();
         spriteImage.sprite = _spriteProvider.GetSprite(itemView.SpriteDataIdentifier).Sprite;
         ItemViewHUDComponent itemViewHUDComponent = itemViewObject.AddComponent<ItemViewHUDComponent>();
-        itemViewHUDComponent.SetItem(_itemRepository.Get(itemView.ItemIdentifier));
+        itemViewHUDComponent.SetItem(_itemRepository.Get(itemView.ItemIdentifier), itemView.ItemCount);
 
         return itemViewObject;
     }

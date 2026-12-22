@@ -21,7 +21,7 @@ public class DummyRandomizerEngine : IRandomizerEngine
         { typeof(ShuffleSmallKeys), new ShuffleSmallKeys(true) },
         { typeof(ShuffleBossKeys), new ShuffleBossKeys(true) },
         { typeof(TrapItemsAppearance), new TrapItemsAppearance(TrapItemsAppearanceValue.MajorItems) },
-        { typeof(ShopModeSetting), new ShopModeSetting(ShopMode.Wallet) },
+        { typeof(ShopModeSetting), new ShopModeSetting(ShopMode.Bounties) },
         { typeof(ShopCostModifier), new ShopCostModifier(50) },
         { typeof(ScarabItemsCost), new ScarabItemsCost(2) },
         { typeof(SpiritTowerRequirement), new SpiritTowerRequirement(5) },
@@ -451,7 +451,7 @@ Town - Scarab Collector Item for sale 4: Scarab
 Town - Scarab Collector Item for sale 5: XP Crystals x20
 Town - Scarab Collector Item for sale 6: Restoration Enhancer
 Town Pillars - Hidden below bridge: Scarab
-Town Pillars - Hidden Pond: Small Key (Dungeon 1)
+Town Pillars - Hidden Pond: Progressive Wallet
 Town Pillars Grotto - Reward: XP Crystals x20
 Zelda 1 Grotto - Behind the closed doors: XP Crystals x20";
 }
