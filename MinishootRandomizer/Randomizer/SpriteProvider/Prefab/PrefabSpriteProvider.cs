@@ -25,9 +25,7 @@ public class PrefabSpriteProvider : ISpriteProvider, IPrefabCollector
         { "Family Child NPC", new Tuple<float, float>(0.7f, -50f) },
         { "Healer NPC", new Tuple<float, float>(0.7f, -50f) },
         { "Town Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
-        { "Bush Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
         { "Frogger Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
-        { "Jar Merchant NPC", new Tuple<float, float>(0.5f, -50f) },
         { "Scarab Collector NPC", new Tuple<float, float>(0.7f, -50f) },
     };
 
