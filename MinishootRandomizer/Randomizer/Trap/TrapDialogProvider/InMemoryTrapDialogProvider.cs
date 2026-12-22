@@ -7,7 +7,7 @@ public class InMemoryTrapDialogProvider : ITrapDialogProvider
 {
     private static List<string> _dialogs = new List<string>
     {
-        "Have you heard of the critically acclaimed MMORPG Final Fantasy XIV?\n With an expanded free trial which you can play through the entirety of A Realm Reborn\n and the award-winning Heavensward, and thrilling Stormblood\n expansions up to level 70 for free with no restrictions on playtime.",
+        "Tell me...for whom do you fight?\nHmph! Do you believe in Eorzea?\nEorzea's unity is forged of falsehoods. Its city-states are built on deceit.\nAnd its faith is an instrument of deception.\nIt is naught but a cobweb of lies. To believe in Eorzea is to believe in nothing.",
         "Yo, Minishoot! How're you doing? This is Joey, got a minute?\nHow are your Pokémon doing? My Rattata's looking sharper than before!\nI doubt there's a Pokémon as cool as this guy in your party!\nLet's get together and battle! I promise things will be different!\nRoute 30's where I'll be",
         "AHHHHAHAHAHAHAHAHAHA!! FOOOOOOOOOOOOOOOOOOOOOOOOL!!\nYou blew it! You've totally screwed yourself!\nNobody enters my home and leaves in one piece! Tell you what though!\nHang on a minute! You get to live! That's right! Aren't you lucky?!",
         "Yes, indeed. It is called Lothric, where the transitory lands of the Lords of Cinder converge.\nIn venturing north, the pilgrims discover the truth of the old words:\nThe fire fades and the lords go without thrones.\nWhen the link of fire is threatened, the bell tolls,\nunearthing the old Lords of Cinder from their graves...",
@@ -19,7 +19,8 @@ public class InMemoryTrapDialogProvider : ITrapDialogProvider
         "We don't know why the Sunken Temple always welcomes its visitors at the south entrance, \njust that this is true. As a child, I considered such unknowns sinister.\nNow, though, I understand they bear no ill will. The universe is, and we are.\nI am ready.",
         "Long ago, two races ruled over Earth: HUMANS and MONSTERS.\nOne day, war broke out between the two races.\nAfter a long battle, the humans were victorious.\nThey sealed the monsters underground with a magic spell.",
         "Oh, Navi the fairy...\nListen to my words, the words of the Deku Tree...\nDost thou sense it? The climate of evil descending upon this realm...\nMalevolent forces even now are mustering to attack our land of Hyrule...",
-        "There was a red prince, Who sat on a red throne.\n He had a red crown made of rubies, And a red castle made of stones.\nThe prince had a love, For all things red.\n It's the only true color! The prince often said."
+        "There was a red prince, Who sat on a red throne.\n He had a red crown made of rubies, And a red castle made of stones.\nThe prince had a love, For all things red.\n It's the only true color! The prince often said.",
+        "They see your beauty, so frail and fine,\nThey see your peace, woven of faith and toil,\nThey forget your heart, bound in slumber and servitude,\nWhen you wake they shall see your truth,\nA beast's nature bare to all.",
     };
 
     private Random _random = new Random();
