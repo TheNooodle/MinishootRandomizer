@@ -30,9 +30,8 @@ Goal locations were replaced, and are now carried by `Goal` events:
 
 ## Items
 
-The generic "Merchant" item was renamed to "Town Merchant", since each shop now
-has its own merchant NPC item.
 
-| Old name | New name |
-|---|---|
-| Merchant | Town Merchant |
+| Old name | New name | Reason |
+|---|---|---|
+| Merchant | Town Merchant | The generic "Merchant" item was renamed to "Town Merchant", since each shop now has its own merchant NPC item. |
+| Blue Surf | Spirit Surf | "Spirit" is a common theme around the related areas, and better indicates where this item could be useful. |
