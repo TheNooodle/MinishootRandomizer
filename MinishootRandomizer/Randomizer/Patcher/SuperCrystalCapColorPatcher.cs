@@ -19,8 +19,11 @@ public class SuperCrystalCapColorPatcher
     // Both counters display the amount in a "Value" child holding a TextMeshProUGUI.
     private const string ValueChildName = "Value";
 
-    // Hex color #FFD800.
+    // Hex color #FFD800, used when the cap is reached.
     private static readonly Color CapColor = new Color32(0xFF, 0xD8, 0x00, 0xFF);
+
+    // Original text color, hex color #FFFFFF, used when the cap is not reached.
+    private static readonly Color OriginalColor = new Color32(0xFF, 0xFF, 0xFF, 0xFF);
 
     private readonly SuperCrystalCapHelper _superCrystalCapHelper;
     private readonly IObjectFinder _objectFinder;
@@ -81,13 +84,13 @@ public class SuperCrystalCapColorPatcher
         _hudValue = GetCachedValue(ref _hudValue, ResolveHudValue);
         if (_hudValue != null)
         {
-            _hudValue.Text.color = current >= cap ? CapColor : _hudValue.OriginalColor;
+            _hudValue.Text.color = current >= cap ? CapColor : OriginalColor;
         }
 
         _pauseMenuValue = GetCachedValue(ref _pauseMenuValue, ResolvePauseMenuValue);
         if (_pauseMenuValue != null)
         {
-            _pauseMenuValue.Text.color = current >= cap ? CapColor : _pauseMenuValue.OriginalColor;
+            _pauseMenuValue.Text.color = current >= cap ? CapColor : OriginalColor;
         }
     }
 
@@ -157,23 +160,20 @@ public class SuperCrystalCapColorPatcher
             return null;
         }
 
-        return new CurrencyValue(valueObject, valueText, valueText.color);
+        return new CurrencyValue(valueObject, valueText);
     }
 
     // A SuperCrystal amount display: its GameObject and text component are fixed
-    // and never recreated dynamically, so they can be cached along with the
-    // original text color to restore when the cap is not reached.
+    // and never recreated dynamically, so they can be cached.
     private class CurrencyValue
     {
         public readonly GameObject GameObject;
         public readonly TextMeshProUGUI Text;
-        public readonly Color OriginalColor;
 
-        public CurrencyValue(GameObject gameObject, TextMeshProUGUI text, Color originalColor)
+        public CurrencyValue(GameObject gameObject, TextMeshProUGUI text)
         {
             GameObject = gameObject;
             Text = text;
-            OriginalColor = originalColor;
         }
     }
 }
