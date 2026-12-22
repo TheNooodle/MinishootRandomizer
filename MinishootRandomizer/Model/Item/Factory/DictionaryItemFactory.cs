@@ -186,9 +186,9 @@ public class DictionaryItemFactory : IItemFactory
 
             return new SuperCrystalsItem(identifier, category, int.Parse(match.Value));
         }
-        else if (identifier.Contains("Small Keyring (Dungeon"))
+        else if (identifier.Contains("Small Key Ring (Dungeon"))
         {
-            // "Small Keyring (Dungeon 1)" must return 1 for example.
+            // "Small Key Ring (Dungeon 1)" must return 1 for example.
             Match match = Regex.Match(identifier, @"\d+");
 
             if (!match.Success)

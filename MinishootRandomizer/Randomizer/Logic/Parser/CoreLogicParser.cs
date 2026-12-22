@@ -214,11 +214,11 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
-            // Note : the AP implementation accepts the Small Keyring as an alternative to small
-            // keys (have_dungeon_keys). Here, obtaining a Small Keyring gives the player all the
+            // Note : the AP implementation accepts the Small Key Ring as an alternative to small
+            // keys (have_dungeon_keys). Here, obtaining a Small Key Ring gives the player all the
             // dungeon small keys directly (SmallKeyRingItem.Collect sets every
             // ObtainedD#SmallKeyN flag), so the small key count alone is enough for logic
-            // resolution and the keyring does not need to be checked.
+            // resolution and the key ring does not need to be checked.
             { "have_d1_keys", p => new LogicParsingResult(
                 p.State.HasItem(d1SmallKey, p.Arg),
                 new List<string>() {Item.D1SmallKey}
@@ -239,7 +239,7 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
-            // See have_d1_keys for the keyring note.
+            // See have_d1_keys for the key ring note.
             { "have_d2_keys", p => new LogicParsingResult(
                 p.State.HasItem(d2SmallKey, p.Arg),
                 new List<string>() {Item.D2SmallKey}
@@ -336,7 +336,7 @@ public class CoreLogicParser : ILogicParser
                 p.State.HasItem(cannon),
                 new List<string>() {Item.ProgressiveCannon}
             )},
-            // See have_d1_keys for the keyring note.
+            // See have_d1_keys for the key ring note.
             { "have_d3_keys", p => new LogicParsingResult(
                 p.State.HasItem(d3SmallKey, p.Arg),
                 new List<string>() {Item.D3SmallKey}

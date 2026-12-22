@@ -66,9 +66,9 @@ Scarab Key,Progression,Default,1,PickupKeyScarab
 Small Key (Dungeon 1),Progression,Dungeon Small Key,4,
 Small Key (Dungeon 2),Progression,Dungeon Small Key,4,Dungeon2CrystalKey0
 Small Key (Dungeon 3),Progression,Dungeon Small Key,5,Dungeon3CrystalKey0
-Small Keyring (Dungeon 1),Progression,Dungeon Small Key,0,
-Small Keyring (Dungeon 2),Progression,Dungeon Small Key,0,
-Small Keyring (Dungeon 3),Progression,Dungeon Small Key,0,
+Small Key Ring (Dungeon 1),Progression,Dungeon Small Key,0,
+Small Key Ring (Dungeon 2),Progression,Dungeon Small Key,0,
+Small Key Ring (Dungeon 3),Progression,Dungeon Small Key,0,
 Spirit,Token,Spirit,8,
 Spirit Dash,Progression,Default,1,PickupModuleSpiritDash
 Spirit Surf,Progression,Default,0,

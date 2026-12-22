@@ -401,9 +401,9 @@ Sewers - Near Family House Cave: HP Crystal Shard
 Sewers - North pot room: XP Crystals x50
 Sewers - South pot room: Boss Key (Dungeon 3)
 Spirit Tower - Item: Dark Key
-Starting Grotto - Entrance: Small Keyring (Dungeon 1)
-Starting Grotto - North Corridor: Small Keyring (Dungeon 2)
-Starting Grotto - Secret Wall: Small Keyring (Dungeon 3)
+Starting Grotto - Entrance: Small Key Ring (Dungeon 1)
+Starting Grotto - North Corridor: Small Key Ring (Dungeon 2)
+Starting Grotto - Secret Wall: Small Key Ring (Dungeon 3)
 Starting Grotto - West Item: Progressive Dash
 Sunken City - Below West bridge: XP Crystals x15
 Sunken City - Inside the walls: Scarab Collector
