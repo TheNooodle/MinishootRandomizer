@@ -45,6 +45,9 @@ public class DoorUnlockPatcher
         _d1PatchAction?.Dispose();
         _d3PatchAction?.Dispose();
         _cavePatchAction?.Dispose();
+        _d1PatchAction = null;
+        _d3PatchAction = null;
+        _cavePatchAction = null;
     }
 
     private void PatchDungeon1()
