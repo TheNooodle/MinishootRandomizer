@@ -30,8 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **IMPORTANT** Some locations and items have been renamed. See [docs/dev/history/0-7-0-renames.md](docs/dev/history/0-7-0-renames.md) for the full list.
-    - This means that you must change your YAML settings file for Archipelago. Refer to the file above for the replacements.
+- Some locations and items have been renamed. See [docs/dev/history/0-7-0-renames.md](docs/dev/history/0-7-0-renames.md) for the full list.
+    - This means that you may have to change your YAML settings file for Archipelago. Refer to the file above for the replacements.
 - Changed the way goals are handled :
     - Removed the locations "Dungeon 5 - Beat the boss" and "Snow - Beat the Unchosen".
     - They are replaced by events named "Dungeon 5 boss beaten" and "Unchosen beaten at Snow" respectively.
