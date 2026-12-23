@@ -40,7 +40,7 @@ public class RandomizerAcademicianTradingInteraction : RandomizerNpcTradingInter
 
         // ... and its presentation, adding a description for the current exchange rate.
         ItemPresentation itemPresentation = _presentationProvider.GetItemPresentation(item);
-        itemPresentation.SetDescription($"Exchange rate is {xpValue} XP Crystals for {tabletCount} tablet{(tabletCount > 1 ? "s" : "")}");
+        itemPresentation.SetDescription($"Exchange rate is {xpValue} XP Crystals for {tabletCount} tablet{(tabletCount > 1 ? "s" : "")}.");
 
         return itemPresentation;
     }

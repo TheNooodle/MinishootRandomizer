@@ -201,7 +201,7 @@ public class RandomizerNpcTradingInteraction : MiniBehaviour
                 if (!_randomizerEngine.IsEventCompleted(bounty))
                 {
                     icon = _spriteProvider.GetSprite("Medal").Sprite;
-                    desc = bounty.Description;
+                    desc = bounty.Description + " to claim this item.";
                 }
             }
             _dialog.Pop(transform.position, ItemType, Interaction.Trade, title, desc, icon, amount, _currentSlot.Currency, false, _dialogOffset);
