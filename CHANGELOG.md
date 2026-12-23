@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- A new setting called "Shop Mode" has been added.
+    - Set how the shops in the game works. Three different values can be set.
+    - Bounties : Each merchant have a bounty (for example : "Beat the Dungeon 1 boss"). Fulfilling this bounty allows you to obtain the items for free. Logic of shop locations will correspond to the bounty completion. Known, in-logic bounties will show on the map. Known bounties will show a notification when being completed.
+    - Wallets : Restrict the maximum number of number crystal to 10. Two progressive wallets can be obtained from the pool, first to raise the cap to 50, and then to remove the cap entirely. Standard enemies can now randomly drop super crystals. Logic of shop locations will correspond to wallet accessibility (and will adapt according to the "Shop Cost Modifier" setting).
+    - Legacy : No changes are made to shops. Every item for sale logically requires the same conditions to beat Dungeon 5 (only in-logic, the items are available for sale just like in the vanilla game).
+- Adjusted the way the "Academician" and "Ancient Tablets" work :
+    - When the "Shop Mode" setting is set to either "Bounties" or "Wallets", the "Academician" will exchange Super Crystals for XP Crystals. If the "Shop Mode" setting is set to "Legacy", the "Academician" will preserve their vanilla behavior.
+    - Initially, the "Academician" will exchange 10 Super Crystals for 10 XP Crystals.
+    - The more "Ancient Tablets" you have, the more XP Crystals you will get for 10 Super Crystals (5 additional XP Crystals for each "Ancient Tablet").
+    - Collecting an "Ancient Tablet" will now automatically inscribe lore to the statue near the "Acamedician".
+    - "Acamedician" and "Ancient Tablet" are now considered "Helpful" instead of "Filler".
+- A new setting called "Shuffle Merchants" has been added.
+    - When set to true, randomizes the 3 merchants that are not in town. The corresponding merchants are the Frogger, the Jar, and the Bush Merchant.
+    - Each shop has an additional location, and the corresponding merchant must be "obtained" in order to use the shop.
+    - Note : the "Swamp Shop - Extra" location has been moved to the side of the shop, to make way for the new "Swamp Shop - Front item".
+- A new setting called "Use Key Rings" has been added.
+    - When set to true, replaces the small keys of each dungeon with a single key ring that gives all the keys of that dungeon.
+    - The keyrings follow the "Shuffle Small Keys" option : locked in their dungeon if keys are not shuffled, randomized in the world otherwise.
+
+### Changed
+
+- **IMPORTANT** Some locations and items have been renamed. See [docs/dev/history/0-7-0-renames.md](docs/dev/history/0-7-0-renames.md) for the full list.
+    - This means that you must change your YAML settings file for Archipelago. Refer to the file above for the replacements.
+- Changed the way goals are handled :
+    - Removed the locations "Dungeon 5 - Beat the boss" and "Snow - Beat the Unchosen".
+    - They are replaced by events named "Dungeon 5 boss beaten" and "Unchosen beaten at Snow" respectively.
+- Fixed the Spirit Tower showing a purple skull icon on the map when accessible, while having the complection goal being set to "Dungeon 5 and Snow".
+- Fixed the Unchosen Statue at the Abyss Church not being moved when starting a second new save file, while not having restarted the game.
+- Fixed various problems regarding the APWorld :
+    - Fixed location and item count mismatch under certain setting combination.
+    - The APWorld should properly work with Universal Tracker now.
+
 ## [0.6.2] - 2026-09-26
 
 ### Added
