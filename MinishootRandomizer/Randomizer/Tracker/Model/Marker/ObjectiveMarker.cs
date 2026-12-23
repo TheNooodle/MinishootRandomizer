@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace MinishootRandomizer;
 
@@ -26,12 +27,19 @@ public class ObjectiveMarker : AbstractMarker
     public override void ComputeVisibility(IRandomizerEngine engine, ILocationLogicChecker logicChecker, IEventLogicChecker eventLogicChecker, ILogicStateProvider logicStateProvider)
     {
         CompletionGoals completionGoals = engine.GetSetting<CompletionGoals>();
-        bool goalCompleted = engine.IsGoalCompleted(_goal);
-        if (completionGoals.Goal != Goals.Dungeon5AndSnow && completionGoals.Goal != _goal)
+        bool isCurrentGoal = completionGoals.Goal == _goal;
+        if (completionGoals.Goal == Goals.Dungeon5AndSnow)
+        {
+            List<Goals> dualGoals = new List<Goals> { Goals.Dungeon5, Goals.Snow };
+            isCurrentGoal = dualGoals.Contains(_goal);
+        }
+
+        if (!isCurrentGoal)
         {
             return;
         }
 
+        bool goalCompleted = engine.IsGoalCompleted(_goal);
         if (_event != null)
         {
             _isChecked = goalCompleted;
